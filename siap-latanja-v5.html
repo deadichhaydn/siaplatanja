@@ -1,0 +1,2069 @@
+<!doctype html>
+<html lang="id" class="h-full">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIAP LATANJA</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:#0a1628; --navy-mid:#0f2040; --navy-light:#1a3560;
+  --gold:#c9a84c; --gold-l:#e8c86a; --gold-p:#f5e4a8;
+  --cream:#faf7f0; --white:#ffffff;
+  --red:#c0392b; --green:#1a7a4a; --amber:#b7791f;
+  --g100:#f1f0ec; --g200:#e2dfd6; --g300:#cbc8c2; --g400:#9b9589; --g500:#7a756e; --g600:#5a5650; --g800:#2c2a26;
+  --shadow-g:0 4px 24px rgba(201,168,76,.25);
+  --shadow-n:0 8px 40px rgba(10,22,40,.35);
+  --r:14px; --rs:8px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;font-family:'DM Sans',sans-serif;background:#060e1c;color:var(--g800);}
+::-webkit-scrollbar{width:6px;}::-webkit-scrollbar-track{background:var(--g100);}::-webkit-scrollbar-thumb{background:var(--gold);border-radius:99px;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideR{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:translateX(0)}}
+@keyframes orb{0%{transform:translate(0,0) scale(1)}33%{transform:translate(30px,-20px) scale(1.05)}66%{transform:translate(-20px,15px) scale(.95)}100%{transform:translate(0,0) scale(1)}}
+@keyframes glow{0%,100%{box-shadow:0 0 20px rgba(201,168,76,.3)}50%{box-shadow:0 0 40px rgba(201,168,76,.7)}}
+.fade-up{animation:fadeUp .5s ease both;}
+.fade-in{animation:fadeIn .4s ease both;}
+
+/* ═══ LOGIN — TWO-PANEL ═══ */
+@keyframes floatLogo{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-8px) scale(1.02)}}
+@keyframes rotateSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes pulseGlow{0%,100%{box-shadow:0 0 0 0 rgba(201,168,76,0),0 0 40px rgba(201,168,76,.2)}50%{box-shadow:0 0 0 16px rgba(201,168,76,0),0 0 60px rgba(201,168,76,.45)}}
+@keyframes shimmerLine{0%{left:-100%}100%{left:200%}}
+@keyframes fadeSlideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes staggerIn{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:translateX(0)}}
+
+#login-screen{
+  position:fixed;inset:0;z-index:100;
+  background:#060e1c;
+  display:flex;
+  align-items:stretch;
+  overflow:hidden;
+}
+
+/* ── LEFT PANEL ── */
+.login-left{
+  width:48%;background:transparent;z-index:1;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+  padding:120px 52px 80px;position:relative;overflow:hidden;min-height:100vh;
+}
+.login-left-top-bar{display:none;}
+.login-left-top-bar::after{
+  content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);
+  animation:shimmerLine 2.5s ease infinite;
+}
+.login-left-grid{display:none;}
+.login-left-orb{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none;}
+.llo-1{width:380px;height:380px;background:rgba(201,168,76,.13);top:-100px;right:-80px;animation:orb 14s ease-in-out infinite;}
+.llo-2{width:300px;height:300px;background:rgba(26,111,196,.1);bottom:-80px;left:-60px;animation:orb 18s ease-in-out infinite reverse;}
+.llo-3{width:200px;height:200px;background:rgba(201,168,76,.08);top:55%;left:10%;animation:orb 22s ease-in-out infinite;}
+
+/* Logo wrapper with animated rings */
+.logo-showcase{
+  position:relative;z-index:1;
+  display:flex;align-items:center;justify-content:center;
+  width:200px;height:200px;margin:0 auto 32px;
+  animation:floatLogo 5s ease-in-out infinite;
+}
+.logo-ring-outer{
+  position:absolute;inset:0;border-radius:50%;
+  border:1.5px dashed rgba(201,168,76,.25);
+  animation:rotateSpin 20s linear infinite;
+}
+.logo-ring-outer::before{
+  content:'';position:absolute;top:10px;left:50%;transform:translateX(-50%);
+  width:8px;height:8px;border-radius:50%;background:var(--gold);opacity:.6;
+}
+.logo-ring-mid{
+  position:absolute;inset:18px;border-radius:50%;
+  border:1px solid rgba(201,168,76,.15);
+  animation:rotateSpin 15s linear infinite reverse;
+}
+.logo-ring-inner{
+  position:absolute;inset:36px;border-radius:50%;
+  border:1.5px solid rgba(201,168,76,.2);
+}
+.logo-circle-main{
+  position:relative;z-index:2;
+  width:120px;height:120px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.06),rgba(201,168,76,.04));
+  border:2px solid rgba(201,168,76,.4);
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+  animation:pulseGlow 3.5s ease-in-out infinite;
+  box-shadow:0 8px 40px rgba(0,0,0,.5),inset 0 1px 0 rgba(201,168,76,.2);
+}
+.logo-circle-main img{
+  width:116px;height:116px;object-fit:cover;border-radius:50%;
+}
+
+.login-ministry{
+  font-size:9.5px;color:rgba(201,168,76,.55);text-align:center;
+  letter-spacing:2px;text-transform:uppercase;margin-bottom:16px;
+  position:relative;z-index:1;
+  display:flex;align-items:center;gap:10px;
+}
+.login-ministry::before,.login-ministry::after{
+  content:'';width:24px;height:1px;background:rgba(201,168,76,.3);
+}
+.login-title{
+  font-family:'Playfair Display',serif;font-size:40px;font-weight:800;
+  letter-spacing:-1.5px;color:var(--white);text-align:center;margin-bottom:10px;
+  position:relative;z-index:1;line-height:1.05;
+  text-shadow:0 2px 24px rgba(201,168,76,.2);
+}
+.login-title span{
+  background:linear-gradient(135deg,var(--gold),var(--gold-l));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.login-sub{
+  font-size:13px;color:rgba(255,255,255,.45);text-align:center;
+  margin-bottom:44px;line-height:1.75;max-width:270px;position:relative;z-index:1;
+}
+
+/* Feature items */
+.login-features{
+  display:flex;flex-direction:column;gap:10px;
+  width:100%;max-width:296px;position:relative;z-index:1;
+}
+.lf-item{
+  display:flex;align-items:center;gap:14px;
+  padding:11px 16px;border-radius:12px;
+  background:rgba(255,255,255,.03);border:1px solid rgba(201,168,76,.1);
+  transition:all .25s;cursor:default;
+  animation:staggerIn .5s ease both;
+}
+.lf-item:hover{background:rgba(201,168,76,.07);border-color:rgba(201,168,76,.25);transform:translateX(4px);}
+.lf-item:nth-child(1){animation-delay:.1s;}
+.lf-item:nth-child(2){animation-delay:.2s;}
+.lf-item:nth-child(3){animation-delay:.3s;}
+.lf-item:nth-child(4){animation-delay:.4s;}
+.lf-icon{
+  width:34px;height:34px;border-radius:9px;flex-shrink:0;
+  background:linear-gradient(135deg,rgba(201,168,76,.18),rgba(201,168,76,.06));
+  border:1px solid rgba(201,168,76,.2);
+  display:flex;align-items:center;justify-content:center;font-size:16px;
+}
+.lf-text{font-size:12.5px;color:rgba(255,255,255,.6);line-height:1.4;font-weight:400;}
+.login-left-footer{
+  position:absolute;bottom:20px;left:0;right:0;
+  text-align:center;font-size:10.5px;color:rgba(255,255,255,.18);
+}
+
+/* ── RIGHT PANEL ── */
+.login-right{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+  padding:120px 60px 80px;position:relative;
+  background:transparent;
+}
+
+.login-right-inner{width:100%;max-width:400px;margin:0 auto;animation:fadeSlideUp .5s ease both;}
+
+/* Welcome heading */
+.login-greeting{
+  font-family:'Playfair Display',serif;font-size:27px;font-weight:800;
+  color:var(--white);margin-bottom:5px;letter-spacing:-.5px;
+}
+.login-greeting-sub{font-size:13px;color:rgba(255,255,255,.45);margin-bottom:34px;line-height:1.5;}
+
+/* Step indicator */
+.login-steps{
+  display:flex;align-items:center;gap:6px;margin-bottom:28px;
+}
+.step-dot{
+  width:7px;height:7px;border-radius:50%;
+  background:rgba(255,255,255,.15);transition:all .3s;
+}
+.step-dot.active{background:var(--gold);width:22px;border-radius:4px;}
+
+/* Form fields — modern */
+.form-group{margin-bottom:18px;}
+.form-label{
+  display:block;font-size:11px;font-weight:700;color:rgba(201,168,76,.7);
+  letter-spacing:.6px;text-transform:uppercase;margin-bottom:7px;
+}
+.form-input-wrap{position:relative;}
+.form-input-wrap .fi-icon{
+  position:absolute;left:13px;top:50%;transform:translateY(-50%);
+  color:rgba(201,168,76,.45);pointer-events:none;transition:color .2s;
+}
+.form-input-wrap:focus-within .fi-icon{color:var(--gold);}
+.form-input{
+  width:100%;background:rgba(255,255,255,.06);border:1.5px solid rgba(201,168,76,.18);
+  border-radius:10px;padding:12px 12px 12px 40px;
+  color:var(--white);font-size:14px;font-family:'DM Sans',sans-serif;
+  transition:all .25s;outline:none;
+}
+.form-input::placeholder{color:rgba(255,255,255,.25);}
+.form-input:focus{
+  border-color:rgba(201,168,76,.65);background:rgba(255,255,255,.1);
+  box-shadow:0 0 0 3px rgba(201,168,76,.12);
+}
+/* Password field with eye icon */
+.form-input.pw-field{padding-right:44px;}
+.pw-eye-btn{
+  position:absolute;right:13px;top:50%;transform:translateY(-50%);
+  background:none;border:none;cursor:pointer;padding:3px;
+  color:rgba(201,168,76,.45);display:flex;align-items:center;justify-content:center;
+  transition:color .2s;border-radius:4px;
+}
+.pw-eye-btn:hover{color:var(--gold);}
+
+/* Floating label effect on focus */
+.form-input-wrap{position:relative;}
+.form-field-border{
+  position:absolute;bottom:0;left:10px;right:10px;height:2px;
+  background:linear-gradient(90deg,var(--gold),var(--gold-l));
+  transform:scaleX(0);transform-origin:left;
+  border-radius:2px;transition:transform .3s ease;
+}
+.form-input:focus ~ .form-field-border{transform:scaleX(1);}
+
+/* Role selector — card style */
+.role-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.role-btn{
+  display:flex;align-items:center;gap:11px;padding:12px 14px;
+  border-radius:11px;border:1.5px solid rgba(201,168,76,.15);
+  background:rgba(255,255,255,.04);cursor:pointer;transition:all .25s;
+  color:rgba(255,255,255,.5);font-size:13px;font-weight:500;
+  font-family:'DM Sans',sans-serif;position:relative;overflow:hidden;
+}
+.role-btn::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(201,168,76,.06),transparent);
+  opacity:0;transition:opacity .2s;
+}
+.role-btn:hover{border-color:rgba(201,168,76,.35);background:rgba(201,168,76,.07);}
+.role-btn:hover::after{opacity:1;}
+.role-btn input{display:none;}
+.role-icon{
+  width:32px;height:32px;border-radius:8px;
+  background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;
+  font-size:16px;flex-shrink:0;transition:all .25s;
+}
+.role-dot{display:none;}
+.role-label-text{display:flex;flex-direction:column;gap:1px;}
+.role-label-name{font-size:13px;font-weight:600;color:rgba(255,255,255,.6);transition:color .2s;}
+.role-label-desc{font-size:10px;color:rgba(255,255,255,.3);}
+.role-btn.active{border-color:var(--gold);background:rgba(201,168,76,.12);box-shadow:0 0 0 1px rgba(201,168,76,.15);}
+.role-btn.active .role-icon{background:linear-gradient(135deg,var(--gold),#8a6520);box-shadow:0 2px 10px rgba(201,168,76,.3);}
+.role-btn.active .role-label-name{color:var(--gold-l);}
+
+/* Submit button */
+.btn-login{
+  width:100%;padding:13.5px;
+  background:linear-gradient(135deg,var(--gold) 0%,#8a6520 100%);
+  color:var(--navy);font-weight:800;font-size:14px;letter-spacing:.3px;
+  border:none;border-radius:11px;cursor:pointer;transition:all .25s;margin-top:10px;
+  font-family:'DM Sans',sans-serif;
+  box-shadow:0 4px 24px rgba(201,168,76,.4);
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  position:relative;overflow:hidden;
+}
+.btn-login::before{
+  content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent);
+  transition:left .5s;
+}
+.btn-login:hover::before{left:100%;}
+.btn-login:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(201,168,76,.55);}
+.btn-login:active{transform:translateY(0);}
+
+.login-divider{display:flex;align-items:center;gap:12px;margin:22px 0;}
+.login-divider::before,.login-divider::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.1);}
+.login-divider span{font-size:11px;color:rgba(255,255,255,.3);font-weight:500;}
+.link-btn{
+  background:none;border:none;color:var(--gold-l);font-size:13px;font-weight:700;
+  cursor:pointer;font-family:'DM Sans',sans-serif;
+  text-underline-offset:3px;text-decoration:underline;
+  text-decoration-color:rgba(201,168,76,.35);
+  transition:all .2s;
+}
+.link-btn:hover{color:var(--gold-p);text-decoration-color:var(--gold);}
+.login-copy{margin-top:28px;text-align:center;font-size:11px;color:rgba(255,255,255,.2);}
+
+@media(max-width:820px){
+  .login-left{display:none;}
+  .login-right{padding:40px 24px;}
+  .login-right::before{display:none !important;}
+  .login-form-card{padding:24px 20px 20px;}
+}
+
+/* ═══ SIDEBAR COLLAPSE ═══ */
+.sidebar{transition:width .28s cubic-bezier(.4,0,.2,1),min-width .28s cubic-bezier(.4,0,.2,1);}
+.sidebar.collapsed{width:64px;min-width:64px;}
+.sidebar.collapsed .sidebar-logo-text,
+.sidebar.collapsed .sidebar-clock,
+.sidebar.collapsed .nav-section-label,
+.sidebar.collapsed .nav-item span:not(.nav-badge),
+.sidebar.collapsed .nav-badge,
+.sidebar.collapsed .user-card .u-name,
+.sidebar.collapsed .user-card .u-role,
+.sidebar.collapsed .btn-logout span{display:none;}
+.sidebar.collapsed .sidebar-logo{justify-content:center;}
+.sidebar.collapsed .sidebar-logo-icon{margin:0;}
+.sidebar.collapsed .nav-item{justify-content:center;padding:11px;}
+.sidebar.collapsed .nav-item svg{margin:0;}
+.sidebar.collapsed .user-card{justify-content:center;padding:8px;}
+.sidebar.collapsed .btn-logout{padding:9px;justify-content:center;}
+.sidebar.collapsed .sidebar-header{padding:20px 10px;}
+.sidebar.collapsed .nav-item{position:relative;}
+.sidebar.collapsed .nav-item:hover::after{content:attr(data-label);position:absolute;left:calc(100% + 10px);top:50%;transform:translateY(-50%);background:var(--navy);color:var(--white);font-size:12px;padding:5px 10px;border-radius:6px;white-space:nowrap;z-index:999;box-shadow:0 4px 12px rgba(0,0,0,.3);}
+.icon-btn.active{background:var(--navy);color:var(--gold);border-color:var(--navy);}
+
+/* ═══ MODAL ═══ */
+.modal-backdrop{display:none;position:fixed;inset:0;z-index:200;background:rgba(10,22,40,.75);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:16px;}
+.modal-backdrop.open{display:flex;animation:fadeIn .2s ease;}
+.modal-box{background:var(--navy-mid);border:1px solid rgba(201,168,76,.2);border-radius:20px;width:100%;max-width:440px;box-shadow:var(--shadow-n);animation:fadeUp .3s ease;}
+.modal-header{padding:24px 28px 16px;border-bottom:1px solid rgba(255,255,255,.06);display:flex;align-items:center;justify-content:space-between;}
+.modal-header h2{font-family:'Playfair Display',serif;font-size:20px;color:var(--white);}
+.modal-close{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.07);border:none;color:rgba(255,255,255,.5);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;font-size:16px;}
+.modal-close:hover{background:rgba(255,255,255,.14);color:var(--white);}
+.modal-body{padding:20px 28px 28px;}
+
+/* ═══ TOAST ═══ */
+.toast-container{position:fixed;bottom:24px;right:24px;z-index:9999;display:flex;flex-direction:column;gap:10px;}
+.toast{padding:12px 18px;border-radius:10px;font-size:13px;font-weight:500;box-shadow:0 4px 20px rgba(0,0,0,.2);max-width:320px;animation:slideR .3s ease;display:flex;align-items:center;gap:10px;border-left:3px solid transparent;}
+.toast-success{background:#0f2e1a;color:#6ee7a2;border-color:#1a7a4a;}
+.toast-error{background:#2e0f0f;color:#fca5a5;border-color:#c0392b;}
+.toast-info{background:var(--navy-mid);color:var(--gold-l);border-color:var(--gold);}
+
+/* ═══ LAYOUT ═══ */
+#main-dashboard{display:none;height:100%;}
+#main-dashboard.active{display:flex;}
+.sidebar{width:260px;min-width:260px;background:var(--navy);display:flex;flex-direction:column;transition:width .28s cubic-bezier(.4,0,.2,1),min-width .28s cubic-bezier(.4,0,.2,1);z-index:50;position:relative;border-right:1px solid rgba(201,168,76,.1);overflow:hidden;}
+.sidebar-header{padding:20px 16px 16px;border-bottom:1px solid rgba(201,168,76,.1);}
+.sidebar-logo{display:flex;align-items:center;gap:10px;margin-bottom:16px;}
+.sidebar-logo-icon{width:38px;height:38px;border-radius:9px;background:linear-gradient(135deg,var(--gold) 0%,#8a6520 100%);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;box-shadow:0 2px 10px rgba(201,168,76,.3);}
+.t1{font-family:'Playfair Display',serif;font-size:16px;font-weight:800;color:var(--white);line-height:1;white-space:nowrap;}
+.t2{font-size:9px;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-top:2px;white-space:nowrap;}
+.sidebar-clock{background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.15);border-radius:9px;padding:9px 12px;text-align:center;overflow:hidden;}
+.clock-time{font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:600;color:var(--gold-l);letter-spacing:2px;line-height:1;white-space:nowrap;}
+.clock-day{font-size:9.5px;color:rgba(255,255,255,.4);margin-top:3px;letter-spacing:.8px;text-transform:uppercase;white-space:nowrap;}
+.sidebar-nav{flex:1;padding:14px 10px;overflow-y:auto;overflow-x:hidden;}
+.nav-section{margin-bottom:20px;}
+.nav-section-label{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(201,168,76,.4);padding:0 10px;margin-bottom:5px;white-space:nowrap;}
+.nav-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:9px;color:rgba(255,255,255,.5);font-size:13px;font-weight:500;cursor:pointer;transition:all .2s;width:100%;background:none;border:none;font-family:'DM Sans',sans-serif;position:relative;margin-bottom:2px;white-space:nowrap;overflow:hidden;}
+.nav-item:hover{background:rgba(255,255,255,.05);color:rgba(255,255,255,.8);}
+.nav-item.active{background:rgba(201,168,76,.12);color:var(--gold-l);box-shadow:inset 3px 0 0 var(--gold);}
+.nav-item svg{flex-shrink:0;opacity:.8;}
+.nav-item.active svg{opacity:1;}
+.nav-badge{margin-left:auto;background:var(--gold);color:var(--navy);font-size:10px;font-weight:700;padding:1px 7px;border-radius:99px;min-width:20px;text-align:center;white-space:nowrap;}
+.nav-badge.gray{background:#6b7280;color:#fff;}
+.sidebar-user{padding:12px 10px;border-top:1px solid rgba(201,168,76,.1);}
+.user-card{display:flex;align-items:center;gap:10px;padding:10px;border-radius:9px;background:rgba(255,255,255,.04);margin-bottom:8px;overflow:hidden;}
+.user-avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--gold) 0%,#6b4f18 100%);color:var(--navy);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 2px 8px rgba(201,168,76,.3);}
+.u-name{font-size:13px;font-weight:600;color:var(--white);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:130px;}
+.u-role{font-size:10px;color:var(--gold);letter-spacing:.3px;white-space:nowrap;}
+.btn-logout{width:100%;padding:8px;border-radius:7px;background:rgba(192,57,43,.12);border:1px solid rgba(192,57,43,.2);color:#fca5a5;font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:all .2s;font-family:'DM Sans',sans-serif;white-space:nowrap;overflow:hidden;}
+.btn-logout:hover{background:rgba(192,57,43,.25);}
+
+/* Hamburger button inside sidebar header */
+.sidebar-collapse-btn{
+  margin-left:auto;flex-shrink:0;
+  width:28px;height:28px;border-radius:7px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);
+  color:rgba(255,255,255,.55);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .2s;
+}
+.sidebar-collapse-btn:hover{background:rgba(201,168,76,.18);color:var(--gold);border-color:rgba(201,168,76,.35);}
+
+/* Collapsed state */
+.sidebar.collapsed{width:60px;min-width:60px;}
+.sidebar.collapsed .t1,.sidebar.collapsed .t2,
+.sidebar.collapsed .sidebar-clock,
+.sidebar.collapsed .nav-section-label,
+.sidebar.collapsed .nav-badge,
+.sidebar.collapsed .u-name,.sidebar.collapsed .u-role{display:none;}
+.sidebar.collapsed .sidebar-logo{justify-content:center;gap:0;}
+.sidebar.collapsed .sidebar-logo-icon{margin:0;}
+.sidebar.collapsed .sidebar-collapse-btn{display:none;}
+.sidebar.collapsed .nav-item{justify-content:center;padding:10px 0;}
+.sidebar.collapsed .user-card{justify-content:center;padding:8px 0;}
+.sidebar.collapsed .btn-logout{padding:8px 0;gap:0;}
+.sidebar.collapsed .sidebar-header{padding:16px 10px;}
+.sidebar.collapsed .sidebar-nav{padding:12px 6px;}
+.sidebar.collapsed .sidebar-user{padding:10px 6px;}
+.sidebar.collapsed .nav-item:hover::after{
+  content:attr(data-label);position:absolute;left:calc(100% + 10px);top:50%;transform:translateY(-50%);
+  background:var(--navy);color:var(--white);font-size:12px;padding:5px 12px;border-radius:7px;
+  white-space:nowrap;z-index:999;box-shadow:0 4px 14px rgba(0,0,0,.3);
+  border:1px solid rgba(201,168,76,.2);pointer-events:none;
+}
+/* Expand button in topbar (visible only when collapsed) */
+.sidebar-expand-btn{display:none !important;}
+.sidebar.collapsed ~ .main-content .sidebar-expand-btn{display:flex !important;}
+
+/* ═══ PROFILE DROPDOWN ═══ */
+.profile-wrap{position:relative;}
+.topbar-avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--navy) 0%,var(--gold) 100%);color:var(--white);font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;cursor:pointer;border:2px solid var(--gold);transition:all .2s;user-select:none;flex-shrink:0;}
+.topbar-avatar:hover{transform:scale(1.08);box-shadow:0 0 0 4px rgba(201,168,76,.2);}
+.profile-dropdown{
+  display:none;position:absolute;top:calc(100% + 10px);right:0;
+  background:var(--navy-mid);border:1px solid rgba(201,168,76,.2);
+  border-radius:14px;width:230px;
+  box-shadow:0 8px 32px rgba(0,0,0,.4);
+  z-index:500;overflow:hidden;
+}
+.profile-dropdown.open{display:block;animation:fadeUp .2s ease both;}
+.pd-header{padding:16px 16px 14px;border-bottom:1px solid rgba(255,255,255,.07);display:flex;align-items:center;gap:12px;}
+.pd-ava{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--gold) 0%,#6b4f18 100%);color:var(--navy);font-weight:700;font-size:18px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 2px 8px rgba(201,168,76,.3);}
+.pd-info .pd-name{font-size:13px;font-weight:700;color:var(--white);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:140px;}
+.pd-info .pd-role{font-size:11px;color:var(--gold);margin-top:2px;}
+.pd-body{padding:8px;}
+.pd-item{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:8px;font-size:13px;color:rgba(255,255,255,.6);cursor:pointer;transition:all .15s;width:100%;background:none;border:none;font-family:'DM Sans',sans-serif;text-align:left;}
+.pd-item:hover{background:rgba(255,255,255,.07);color:var(--white);}
+.pd-item svg{flex-shrink:0;}
+.pd-sep{height:1px;background:rgba(255,255,255,.07);margin:4px 8px;}
+.pd-logout-btn{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;font-size:13px;font-weight:600;color:#fca5a5;cursor:pointer;transition:all .15s;width:100%;background:rgba(192,57,43,.1);border:1px solid rgba(192,57,43,.15);font-family:'DM Sans',sans-serif;text-align:left;margin-top:4px;}
+.pd-logout-btn:hover{background:rgba(192,57,43,.22);color:#fecaca;border-color:rgba(192,57,43,.3);}
+.pd-logout-btn svg{flex-shrink:0;}
+.main-content{flex:1;overflow:auto;display:flex;flex-direction:column;}
+.topbar{background:var(--white);border-bottom:1px solid var(--g200);padding:0 28px;height:64px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:30;box-shadow:0 1px 12px rgba(0,0,0,.06);}
+.topbar-left{display:flex;flex-direction:column;}
+.topbar-title{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--navy);}
+.topbar-sub{font-size:11.5px;color:var(--g400);margin-top:1px;}
+.topbar-right{display:flex;align-items:center;gap:12px;}
+.search-wrap{position:relative;}
+.search-wrap svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--g400);pointer-events:none;}
+.search-input{padding:9px 14px 9px 38px;border-radius:10px;border:1.5px solid var(--g200);background:var(--g100);font-size:13px;color:var(--g800);width:220px;font-family:'DM Sans',sans-serif;transition:all .2s;outline:none;}
+.search-input:focus{border-color:var(--gold);background:var(--white);box-shadow:0 0 0 3px rgba(201,168,76,.1);}
+.icon-btn{width:38px;height:38px;border-radius:10px;background:var(--g100);border:1.5px solid var(--g200);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;color:var(--g600);}
+.icon-btn:hover{background:var(--navy);color:var(--gold);border-color:var(--navy);}
+
+/* ═══ PAGE BODY ═══ */
+.page-body{padding:28px;flex:1;}
+
+/* ═══ STATS ═══ */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:28px;}
+.stat-card{background:var(--white);border-radius:var(--r);padding:22px;border:1px solid var(--g200);box-shadow:0 2px 8px rgba(0,0,0,.04);transition:all .25s;position:relative;overflow:hidden;}
+.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
+.stat-card.blue::before{background:linear-gradient(90deg,#0a1628,#1a3560);}
+.stat-card.gold::before{background:linear-gradient(90deg,var(--gold),var(--gold-l));}
+.stat-card.green::before{background:linear-gradient(90deg,#0d5c30,#1a7a4a);}
+.stat-card.red::before{background:linear-gradient(90deg,#7f1d1d,#c0392b);}
+.stat-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.1);}
+.stat-label{font-size:11px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--g400);margin-bottom:10px;}
+.stat-value{font-family:'Playfair Display',serif;font-size:40px;font-weight:700;line-height:1;color:var(--navy);}
+.stat-footer{font-size:12px;color:var(--g400);margin-top:8px;}
+.stat-icon{position:absolute;right:18px;top:50%;transform:translateY(-50%);opacity:.08;font-size:56px;}
+
+/* ═══ CHARTS ═══ */
+.charts-grid{display:grid;grid-template-columns:2fr 1fr;gap:18px;margin-bottom:28px;}
+.card{background:var(--white);border-radius:var(--r);border:1px solid var(--g200);box-shadow:0 2px 8px rgba(0,0,0,.04);overflow:hidden;}
+.card-header{padding:18px 22px;border-bottom:1px solid var(--g200);display:flex;align-items:center;justify-content:space-between;}
+.card-title{font-family:'Playfair Display',serif;font-size:16px;color:var(--navy);font-weight:700;}
+.card-body{padding:20px 22px;}
+.select-sm{font-size:12px;padding:6px 10px;border-radius:7px;border:1.5px solid var(--g200);background:var(--g100);color:var(--g800);cursor:pointer;outline:none;font-family:'DM Sans',sans-serif;}
+.bar-chart{display:flex;align-items:flex-end;gap:3px;height:180px;overflow-x:auto;padding-bottom:20px;}
+.bar-col{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:28px;}
+.bar{width:20px;background:linear-gradient(to top,var(--navy),var(--navy-light));border-radius:4px 4px 0 0;transition:all .3s;cursor:pointer;}
+.bar:hover{background:linear-gradient(to top,var(--gold),var(--gold-l));}
+.bar-label{font-size:9px;color:var(--g400);font-family:'JetBrains Mono',monospace;}
+.dist-item{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.dist-left{display:flex;align-items:center;gap:10px;}
+.dist-dot{width:10px;height:10px;border-radius:50%;}
+.dist-label{font-size:13px;color:var(--g600);}
+.dist-val{font-size:20px;font-family:'Playfair Display',serif;font-weight:700;color:var(--navy);}
+.dist-bar{height:6px;background:var(--g100);border-radius:99px;margin-top:5px;overflow:hidden;}
+.dist-fill{height:100%;border-radius:99px;transition:width .6s ease;}
+
+/* ═══ TABLE ═══ */
+.table-wrap{background:var(--white);border-radius:var(--r);border:1px solid var(--g200);box-shadow:0 2px 8px rgba(0,0,0,.04);overflow:hidden;}
+.table-header{padding:18px 22px;border-bottom:1px solid var(--g200);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;background:var(--white);}
+.table-title{font-family:'Playfair Display',serif;font-size:17px;color:var(--navy);font-weight:700;}
+.table-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+table{width:100%;border-collapse:collapse;font-size:13px;}
+thead{background:var(--navy);}
+thead th{padding:12px 16px;text-align:left;font-size:10.5px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:rgba(201,168,76,.8);white-space:nowrap;}
+tbody tr{border-bottom:1px solid var(--g100);transition:background .15s;}
+tbody tr:last-child{border-bottom:none;}
+tbody tr:hover{background:var(--g100);}
+tbody td{padding:13px 16px;color:var(--g800);vertical-align:middle;}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:99px;font-size:11px;font-weight:600;}
+.badge-draft{background:#fef3c7;color:#92400e;}
+.badge-final{background:#d1fae5;color:#065f46;}
+.action-group{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;}
+.act-btn{padding:5px 10px;border-radius:6px;font-size:11.5px;font-weight:600;border:none;cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:4px;font-family:'DM Sans',sans-serif;white-space:nowrap;}
+.act-view{background:#e0e7ff;color:#3730a3;}.act-view:hover{background:#c7d2fe;}
+.act-pdf{background:#f3e8ff;color:#6b21a8;}.act-pdf:hover{background:#e9d5ff;}
+.act-edit{background:#fef9c3;color:#854d0e;}.act-edit:hover{background:#fef08a;}
+.act-final{background:#d1fae5;color:#065f46;}.act-final:hover{background:#a7f3d0;}
+.act-archive{background:#ffedd5;color:#9a3412;}.act-archive:hover{background:#fed7aa;}
+.act-restore{background:#d1fae5;color:#065f46;}.act-restore:hover{background:#a7f3d0;}
+.act-del{background:#fee2e2;color:#991b1b;}.act-del:hover{background:#fecaca;}
+.empty-row td{padding:48px 20px;text-align:center;color:var(--g400);}
+.empty-icon{font-size:40px;margin-bottom:10px;}
+
+/* ═══ BUTTONS ═══ */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:10px;font-size:13px;font-weight:600;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s;}
+.btn-primary{background:var(--navy);color:var(--gold);}
+.btn-primary:hover{background:var(--navy-light);box-shadow:0 4px 16px rgba(10,22,40,.3);}
+.btn-gold{background:linear-gradient(135deg,var(--gold),#9a7225);color:var(--navy);}
+.btn-gold:hover{transform:translateY(-1px);box-shadow:var(--shadow-g);}
+.btn-green{background:#065f46;color:#d1fae5;}
+.btn-green:hover{background:#047857;}
+.btn-outline{background:transparent;color:var(--g600);border:1.5px solid var(--g200);}
+.btn-outline:hover{border-color:var(--navy);color:var(--navy);background:var(--g100);}
+
+/* ═══ FORM ═══ */
+.form-card{background:var(--white);border-radius:var(--r);border:1px solid var(--g200);box-shadow:0 2px 8px rgba(0,0,0,.04);max-width:880px;}
+.form-card-header{padding:24px 28px 18px;border-bottom:1px solid var(--g200);background:var(--navy);border-radius:var(--r) var(--r) 0 0;}
+.form-card-title{font-family:'Playfair Display',serif;font-size:20px;color:var(--white);font-weight:700;}
+.form-card-sub{font-size:12px;color:rgba(201,168,76,.7);margin-top:4px;}
+.form-card-body{padding:28px;}
+.form-section{margin-bottom:28px;}
+.form-section-title{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.form-section-title::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(201,168,76,.3) 0%,transparent 100%);}
+.form-grid{display:grid;gap:14px;}
+.form-grid-2{grid-template-columns:1fr 1fr;}
+.form-grid-3{grid-template-columns:1fr 1fr 1fr;}
+.field{display:flex;flex-direction:column;gap:6px;}
+.field-label{font-size:11.5px;font-weight:600;color:var(--g600);letter-spacing:.3px;}
+.field-input,.field-textarea{padding:10px 14px;border-radius:var(--rs);border:1.5px solid var(--g200);background:var(--g100);font-size:13.5px;color:var(--g800);font-family:'DM Sans',sans-serif;transition:all .2s;outline:none;}
+.field-input:focus,.field-textarea:focus{border-color:var(--gold);background:var(--white);box-shadow:0 0 0 3px rgba(201,168,76,.1);}
+.field-input[readonly]{background:var(--g100);color:var(--g400);cursor:default;}
+.field-textarea{resize:none;min-height:90px;line-height:1.65;font-size:13px;overflow:hidden;}
+.field-textarea.large-area{min-height:240px;max-height:none;}
+
+/* Textarea with toolbar */
+.textarea-wrap{border:1.5px solid var(--g200);border-radius:var(--rs);overflow:hidden;transition:border-color .2s,box-shadow .2s;}
+.textarea-wrap:focus-within{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,168,76,.1);}
+.textarea-toolbar{display:flex;align-items:center;justify-content:space-between;padding:7px 12px;background:var(--navy);}
+.toolbar-title{font-size:10px;color:var(--gold);letter-spacing:.8px;font-weight:600;text-transform:uppercase;}
+.toolbar-actions{display:flex;gap:6px;align-items:center;}
+.toolbar-btn{font-size:11px;color:rgba(255,255,255,.6);background:rgba(255,255,255,.07);border:none;border-radius:5px;padding:3px 9px;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:600;transition:all .15s;}
+.toolbar-btn:hover{background:rgba(255,255,255,.15);color:var(--white);}
+.autofill-btn{font-size:11px;background:rgba(201,168,76,.15);color:var(--gold);border:none;border-radius:5px;padding:3px 9px;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:600;transition:background .15s;}
+.autofill-btn:hover{background:rgba(201,168,76,.28);}
+.textarea-wrap .field-textarea{border:none;border-radius:0;background:var(--white);box-shadow:none;}
+.textarea-wrap .field-textarea:focus{border:none;box-shadow:none;}
+.textarea-footer{display:flex;align-items:center;justify-content:space-between;padding:5px 12px;background:var(--g100);border-top:1px solid var(--g200);}
+.char-count{font-size:10px;color:var(--g400);font-family:'JetBrains Mono',monospace;}
+.char-hint{font-size:10px;color:var(--g400);}
+
+.form-actions{display:flex;gap:10px;padding-top:20px;border-top:1px solid var(--g200);flex-wrap:wrap;}
+
+/* ═══ PREVIEW DOC ═══ */
+.preview-doc{padding:32px;background:#fff;font-size:13px;line-height:1.8;color:#111;}
+.preview-doc h1{font-family:'Playfair Display',serif;font-size:18px;font-weight:800;color:#0a1628;text-align:center;margin-bottom:4px;}
+.preview-doc .sub{text-align:center;color:#666;font-size:12px;margin-bottom:20px;}
+.preview-doc .header-meta{border-top:2px solid #0a1628;border-bottom:1px solid #e5e5e5;padding:14px 0;margin-bottom:20px;font-size:12.5px;}
+.preview-doc .section-h{font-weight:700;font-size:13px;color:#0a1628;margin:16px 0 6px;text-transform:uppercase;letter-spacing:.5px;}
+.preview-doc .section-body{margin-left:16px;white-space:pre-wrap;}
+.preview-doc .sig-area{margin-top:30px;text-align:right;border-top:1px dashed #ccc;padding-top:20px;}
+.modal-actions{padding:16px 20px;border-top:1px solid var(--g200);display:flex;gap:8px;flex-wrap:wrap;}
+
+/* ═══ PREVIEW MODAL ═══ */
+#preview-modal .modal-box{max-width:720px;max-height:92vh;overflow:auto;background:var(--white);}
+#preview-modal .modal-header{background:var(--navy);}
+#preview-modal .modal-header h2{color:var(--white);}
+#preview-modal .modal-close{background:rgba(255,255,255,.1);}
+
+/* ═══ NOTIF ═══ */
+.notif-popup{position:fixed;top:72px;right:20px;z-index:200;width:320px;animation:slideR .35s ease;}
+.notif-card{background:var(--navy);border:1px solid rgba(201,168,76,.25);border-left:4px solid var(--gold);border-radius:14px;padding:18px;box-shadow:var(--shadow-n);position:relative;}
+.notif-title{font-size:13px;font-weight:700;color:var(--gold-l);margin-bottom:8px;}
+.notif-msg{font-size:12.5px;color:rgba(255,255,255,.7);line-height:1.6;}
+.notif-author{font-size:11px;color:rgba(201,168,76,.5);margin-top:8px;}
+.notif-close{position:absolute;top:10px;right:10px;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.07);border:none;color:rgba(255,255,255,.4);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;transition:all .2s;}
+.notif-close:hover{background:rgba(255,255,255,.14);color:var(--white);}
+
+.sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:49;}
+.sidebar-overlay.open{display:block;}
+
+#pdf-print-area{display:none;position:absolute;left:-9999px;top:-9999px;width:794px;background:white;padding:40px;}
+
+@media(max-width:768px){
+  .sidebar{position:fixed;left:0;top:0;height:100%;transform:translateX(-100%);}
+  .sidebar.open{transform:translateX(0);}
+  .stats-grid{grid-template-columns:1fr 1fr;}
+  .charts-grid{grid-template-columns:1fr;}
+  .form-grid-2,.form-grid-3{grid-template-columns:1fr;}
+  .page-body{padding:16px;}
+}
+@media(max-width:480px){.stats-grid{grid-template-columns:1fr;}}
+
+/* ═══ LOGIN SCROLL SYNC ═══ */
+#login-screen{overflow:hidden !important;}
+.login-scroll-wrap{
+  display:flex;
+  width:100%;
+  height:100%;
+  overflow-y:auto;
+  overflow-x:hidden;
+  align-items:stretch;
+  background:linear-gradient(160deg,#060e1c 0%,#0a1628 45%,#0d1e3a 100%);
+  scroll-behavior:smooth;
+  -webkit-overflow-scrolling:touch;
+  position:relative;
+}
+/* ── Global dekoratif seamless ── */
+.login-bg-grid{
+  position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(rgba(201,168,76,.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(201,168,76,.03) 1px,transparent 1px);
+  background-size:52px 52px;
+}
+.login-bg-orb{position:fixed;border-radius:50%;filter:blur(110px);pointer-events:none;z-index:0;}
+.lbo-1{width:500px;height:500px;background:rgba(201,168,76,.1);top:-150px;left:-100px;animation:orb 16s ease-in-out infinite;}
+.lbo-2{width:400px;height:400px;background:rgba(26,111,196,.08);bottom:-100px;right:-80px;animation:orb 20s ease-in-out infinite reverse;}
+.lbo-3{width:300px;height:300px;background:rgba(201,168,76,.07);top:40%;left:40%;transform:translate(-50%,-50%);animation:orb 24s ease-in-out infinite;}
+.lbo-4{width:250px;height:250px;background:rgba(10,22,40,.3);top:20%;right:15%;animation:orb 18s ease-in-out infinite 3s;}
+
+/* Top shimmer bar global */
+.login-bg-shimmer{
+  position:fixed;top:0;left:0;right:0;height:4px;z-index:10;pointer-events:none;
+  background:linear-gradient(90deg,var(--gold) 0%,var(--gold-l) 50%,var(--gold) 100%);
+  background-size:200% auto;animation:shimmerLine 2s linear infinite;
+}
+
+/* scroll bawaan panel — diatur di override final */
+/* Background #main-dashboard & page tetap cream setelah login */
+body.logged-in{background:var(--cream);}
+
+
+/* ═══ SIDEBAR HAMBURGER BUTTON ═══ */
+.sb-hbg-btn{
+  margin-left:auto;
+  width:30px;height:30px;
+  border-radius:8px;
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(201,168,76,.2);
+  cursor:pointer;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:5px;
+  flex-shrink:0;
+  transition:all .2s;
+  padding:0;
+}
+.sb-hbg-btn:hover{
+  background:rgba(201,168,76,.18);
+  border-color:rgba(201,168,76,.5);
+}
+.sb-hbg-line{
+  display:block;
+  height:1.8px;border-radius:2px;
+  background:rgba(255,255,255,.65);
+  transition:all .3s ease;
+  transform-origin:center;
+}
+.sb-hbg-line:not(.sb-hbg-mid){width:14px;}
+.sb-hbg-mid{width:10px;align-self:flex-end;margin-right:3px;}
+.sb-hbg-btn:hover .sb-hbg-line{background:var(--gold);}
+
+/* Collapsed-state button: hanya tampil saat sidebar collapsed */
+.sb-hbg-collapsed{
+  display:none;
+  width:36px;height:36px;
+  border-radius:9px;
+  background:rgba(201,168,76,.12);
+  border:1px solid rgba(201,168,76,.3);
+  cursor:pointer;
+  flex-direction:column;
+  align-items:center;justify-content:center;gap:5px;
+  margin:8px auto 0;
+  transition:all .2s;
+  padding:0;
+}
+.sb-hbg-collapsed:hover{background:rgba(201,168,76,.25);}
+.sb-hbg-collapsed .sb-hbg-line{background:var(--gold-l);}
+.sb-hbg-collapsed .sb-hbg-mid{align-self:center;margin-right:0;}
+
+/* Tampilkan collapsed-button hanya saat sidebar collapsed */
+.sidebar.collapsed .sb-hbg-btn{display:none;}
+.sidebar.collapsed .sb-hbg-collapsed{display:flex;}
+
+/* Sembunyikan collapsed btn saat sidebar normal */
+.sidebar:not(.collapsed) .sb-hbg-collapsed{display:none;}
+
+/* Animasi X saat menu terbuka (mobile) */
+.sidebar.open .sb-hbg-btn .sb-hbg-line:nth-child(1){transform:translateY(6.8px) rotate(45deg);}
+.sidebar.open .sb-hbg-btn .sb-hbg-line:nth-child(2){opacity:0;transform:scaleX(0);}
+.sidebar.open .sb-hbg-btn .sb-hbg-line:nth-child(3){transform:translateY(-6.8px) rotate(-45deg);}
+
+/* Topbar-left kembali ke normal (tanpa hamburger) */
+.topbar-left{display:flex;flex-direction:column;justify-content:center;}
+
+
+
+
+/* ══ SEAMLESS LOGIN — OVERRIDE FINAL ══ */
+#login-screen { background: linear-gradient(160deg,#060e1c 0%,#0a1628 45%,#0d1e3a 100%) !important; }
+
+.login-scroll-wrap {
+  display: flex !important;
+  align-items: stretch !important;
+  background: linear-gradient(160deg,#060e1c 0%,#0a1628 45%,#0d1e3a 100%) !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  height: 100% !important;
+}
+
+/* ── PANEL KIRI: flex-start, padding atas besar ── */
+.login-left {
+  background: transparent !important;
+  position: relative !important;
+  height: auto !important;
+  min-height: calc(100vh + 80px) !important;
+  overflow: visible !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  padding-top: 140px !important;
+  padding-bottom: 80px !important;
+}
+
+/* ── PANEL KANAN: padding-top sama agar sejajar ── */
+.login-right {
+  background: transparent !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  padding-top: 140px !important;
+  padding-bottom: 80px !important;
+  overflow: visible !important;
+  min-height: calc(100vh + 80px) !important;
+}
+
+/* ── Form ditengahkan lebih ── */
+.login-right-inner {
+  width: 100% !important;
+  max-width: 420px !important;
+  margin: 0 auto !important;
+}
+
+/* Hapus semua garis pemisah */
+.login-right::before { display: none !important; }
+.login-right::after  { display: none !important; }
+.login-left-grid     { display: none !important; }
+.login-right-grid    { display: none !important; }
+.login-left-top-bar  { display: none !important; }
+
+/* Grid dots seamless — satu lapis di atas scroll-wrap */
+.login-bg-grid {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background-image:
+    linear-gradient(rgba(201,168,76,.032) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,168,76,.032) 1px, transparent 1px);
+  background-size: 52px 52px;
+}
+
+/* Shimmer bar atas — fixed agar tidak ikut scroll */
+.login-bg-shimmer {
+  position: fixed; top: 0; left: 0; right: 0; height: 4px;
+  z-index: 999; pointer-events: none;
+  background: linear-gradient(90deg, var(--gold) 0%, var(--gold-l) 50%, var(--gold) 100%);
+  background-size: 200% auto;
+  animation: shimmerLine 2s linear infinite;
+}
+
+/* Orbs global floating */
+.login-bg-orb { position: fixed; border-radius: 50%; filter: blur(110px); pointer-events: none; z-index: 0; }
+.lbo-1 { width:520px; height:520px; background:rgba(201,168,76,.11);  top:-140px;  left:-120px; animation: orb 16s ease-in-out infinite; }
+.lbo-2 { width:420px; height:420px; background:rgba(26,111,196,.08);  bottom:-100px; right:-90px; animation: orb 20s ease-in-out infinite reverse; }
+.lbo-3 { width:320px; height:320px; background:rgba(201,168,76,.07);  top:45%;   left:48%;  transform:translate(-50%,-50%); animation: orb 24s ease-in-out infinite; }
+.lbo-4 { width:260px; height:260px; background:rgba(13,30,58,.5);     top:20%;   right:12%; animation: orb 18s ease-in-out infinite 3s; }
+
+/* Orbs lokal kiri/kanan tetap aktif di atas bg */
+.login-left-orb, .login-right-orb { z-index: 1; }
+
+/* Konten kiri & kanan di atas bg */
+.login-left  > *:not(.login-left-grid):not(.login-left-top-bar):not(.login-left-orb)  { position: relative; z-index: 2; }
+.login-right > *:not(.login-right-grid):not(.login-right-orb) { position: relative; z-index: 2; }
+.login-right-inner { position: relative; z-index: 2; }
+
+</style>
+</head>
+<body>
+
+<div class="toast-container" id="toast-container"></div>
+<div id="pdf-print-area"></div>
+
+<!-- ══════════ LOGIN ══════════ -->
+<div id="login-screen">
+<div class="login-scroll-wrap" id="login-wrap">
+    <!-- Global background seamless -->
+    <div class="login-bg-shimmer"></div>
+    <div class="login-bg-grid"></div>
+    <div class="login-bg-orb lbo-1"></div>
+    <div class="login-bg-orb lbo-2"></div>
+    <div class="login-bg-orb lbo-3"></div>
+    <div class="login-bg-orb lbo-4"></div>
+
+  <!-- PANEL KIRI: Branding -->
+  <div class="login-left">
+    <div class="login-left-top-bar"></div>
+    <div class="login-left-grid"></div>
+    <div class="login-left-orb llo-1"></div>
+    <div class="login-left-orb llo-2"></div>
+    <div class="login-left-orb llo-3"></div>
+
+    <!-- Logo with animated rings -->
+    <div class="logo-showcase">
+      <div class="logo-ring-outer"></div>
+      <div class="logo-ring-mid"></div>
+      <div class="logo-ring-inner"></div>
+      <div class="logo-circle-main">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/0/00/Logo_Kementrian_Imigrasi_dan_Pemasyarakatan_%282024%29.png"
+          alt="Logo Kementerian Imigrasi dan Pemasyarakatan"
+          onerror="this.parentElement.innerHTML='<span style=\'font-size:52px;\'>⚖️</span>'">
+      </div>
+    </div>
+
+    <div class="login-ministry">Kementerian Imigrasi &amp; Pemasyarakatan RI</div>
+    <h1 class="login-title">SIAP <span>LATANJA</span></h1>
+    <p class="login-sub">Sekumpulan Informasi Atensi Pimpinan<br>Lapas Kelas IIA Tanjung Raja</p>
+
+    <div class="login-features">
+      <div class="lf-item">
+        <div class="lf-icon">📋</div>
+        <div class="lf-text">Kelola laporan atensi pimpinan secara digital</div>
+      </div>
+      <div class="lf-item">
+        <div class="lf-icon">📊</div>
+        <div class="lf-text">Dashboard statistik laporan real-time</div>
+      </div>
+      <div class="lf-item">
+        <div class="lf-icon">☁️</div>
+        <div class="lf-text">Terhubung ke Google Spreadsheet</div>
+      </div>
+      <div class="lf-item">
+        <div class="lf-icon">⬇️</div>
+        <div class="lf-text">Unduh laporan sebagai PDF, TXT, atau CSV</div>
+      </div>
+    </div>
+
+    <div class="login-left-footer">© 2025 LAPAS Kelas IIA Tanjung Raja &middot; Kementerian Imigrasi &amp; Pemasyarakatan</div>
+  </div>
+
+  <!-- PANEL KANAN: Form -->
+  <div class="login-right">
+    <!-- Dekoratif identik kiri -->
+    <div class="login-right-grid"></div>
+    <div class="login-right-orb lro-1"></div>
+    <div class="login-right-orb lro-2"></div>
+    <div class="login-right-orb lro-3"></div>
+    <div class="login-right-inner">
+    <div class="login-form-card">
+
+      <!-- Step dots -->
+      <div class="login-steps">
+        <div class="step-dot active"></div>
+        <div class="step-dot"></div>
+        <div class="step-dot"></div>
+      </div>
+
+      <div class="login-greeting">Selamat Datang 👋</div>
+      <div class="login-greeting-sub">Masuk untuk mengakses dashboard laporan</div>
+
+      <form onsubmit="handleLogin(event)" autocomplete="off">
+        <!-- Email -->
+        <div class="form-group">
+          <label class="form-label">Alamat Email</label>
+          <div class="form-input-wrap">
+            <svg class="fi-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <input id="login-email" type="email" class="form-input" placeholder="admin@siap.com" autocomplete="email">
+            <div class="form-field-border"></div>
+          </div>
+        </div>
+
+        <!-- Password with eye toggle -->
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <div class="form-input-wrap">
+            <svg class="fi-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <input id="login-password" type="password" class="form-input pw-field" placeholder="Masukkan password" autocomplete="current-password">
+            <button type="button" class="pw-eye-btn" id="pw-eye-login" onclick="togglePwVisibility('login-password','pw-eye-login')" title="Tampilkan/sembunyikan password">
+              <!-- Eye icon (shown when password hidden) -->
+              <svg id="pw-eye-login-show" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              <!-- Eye-off icon (shown when password visible) -->
+              <svg id="pw-eye-login-hide" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+            </button>
+            <div class="form-field-border"></div>
+          </div>
+        </div>
+
+        <!-- Role selector -->
+        <div class="form-group">
+          <label class="form-label">Masuk Sebagai</label>
+          <div class="role-grid">
+            <label class="role-btn active" id="role-admin-label">
+              <input type="radio" name="role" value="admin" checked>
+              <div class="role-icon">🛡️</div>
+              <div class="role-label-text">
+                <span class="role-label-name">Admin</span>
+                <span class="role-label-desc">Akses penuh</span>
+              </div>
+            </label>
+            <label class="role-btn" id="role-user-label">
+              <input type="radio" name="role" value="user">
+              <div class="role-icon">👤</div>
+              <div class="role-label-text">
+                <span class="role-label-name">User</span>
+                <span class="role-label-desc">Akses terbatas</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-login">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+          Masuk ke Dashboard
+        </button>
+      </form>
+
+      <div class="login-divider"><span>atau</span></div>
+      <div style="text-align:center;">
+        <span style="font-size:13px;color:rgba(255,255,255,.4);">Belum punya akun? </span>
+        <button class="link-btn" onclick="openRegister()">Daftar Sekarang</button>
+      </div>
+      </div><!-- /login-form-card -->
+      <div class="login-copy">© 2025 LAPAS Kelas IIA Tanjung Raja · Kementerian Imigrasi &amp; Pemasyarakatan</div>
+    </div>
+  </div><!-- /login-right -->
+</div><!-- /login-scroll-wrap -->
+</div><!-- /#login-screen -->
+
+<!-- ══════════ REGISTER MODAL ══════════ -->
+<div class="modal-backdrop" id="register-modal">
+  <div class="modal-box fade-up" style="background:var(--white);border:1px solid var(--g200);">
+    <div class="modal-header" style="border-bottom:1px solid var(--g100);">
+      <h2 style="color:var(--navy);font-family:'Playfair Display',serif;">Daftar Akun</h2>
+      <button class="modal-close" style="background:var(--g100);color:var(--g600);" onclick="closeRegister()">✕</button>
+    </div>
+    <div class="modal-body">
+      <form onsubmit="handleRegister(event)">
+        <div class="form-group">
+          <label class="form-label">Nama Lengkap</label>
+          <div class="form-input-wrap">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M6 20v-2a6 6 0 0 1 12 0v2"/></svg>
+            <input id="reg-name" type="text" class="form-input" placeholder="Nama lengkap" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <div class="form-input-wrap">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <input id="reg-email" type="email" class="form-input" placeholder="email@contoh.com" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <div class="form-input-wrap">
+            <svg class="fi-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <input id="reg-pass" type="password" class="form-input pw-field" placeholder="Min. 6 karakter" required minlength="6">
+            <button type="button" class="pw-eye-btn" id="pw-eye-reg" onclick="togglePwVisibility('reg-pass','pw-eye-reg')" title="Tampilkan/sembunyikan password">
+              <svg id="pw-eye-reg-show" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg id="pw-eye-reg-hide" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Konfirmasi Password</label>
+          <div class="form-input-wrap">
+            <svg class="fi-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <input id="reg-confirm" type="password" class="form-input pw-field" placeholder="Ulangi password" required>
+            <button type="button" class="pw-eye-btn" id="pw-eye-conf" onclick="togglePwVisibility('reg-confirm','pw-eye-conf')" title="Tampilkan/sembunyikan password">
+              <svg id="pw-eye-conf-show" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg id="pw-eye-conf-hide" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+            </button>
+          </div>
+        </div>
+        <button type="submit" class="btn-login" style="margin-top:4px;">Daftar Sekarang</button>
+        <button type="button" onclick="closeRegister()" style="width:100%;margin-top:10px;padding:11px;background:var(--g100);border:1.5px solid var(--g200);border-radius:8px;color:var(--g600);cursor:pointer;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;">Kembali ke Login</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PREVIEW MODAL ══════════ -->
+<div class="modal-backdrop" id="preview-modal">
+  <div class="modal-box" style="max-width:720px;max-height:92vh;overflow:auto;background:var(--white);">
+    <div class="modal-header" style="background:var(--navy);border-radius:20px 20px 0 0;">
+      <h2 style="color:var(--white);">Preview Laporan</h2>
+      <button class="modal-close" style="background:rgba(255,255,255,.1);" onclick="closePreview()">✕</button>
+    </div>
+    <div id="preview-body" class="preview-doc"></div>
+    <div class="modal-actions">
+      <button class="btn btn-primary" onclick="downloadPDF()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download PDF
+      </button>
+      <button class="btn btn-green" onclick="downloadTXT()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        Download TXT
+      </button>
+      <button class="btn btn-outline" onclick="copyToClipboard()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        Salin Teks
+      </button>
+      <button class="btn btn-outline" onclick="closePreview()">Tutup</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ MAIN DASHBOARD ══════════ -->
+<div id="main-dashboard">
+  <div class="sidebar-overlay" id="sb-overlay" onclick="closeSidebar()"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <div class="sidebar-logo-icon">⚖️</div>
+        <div class="sidebar-logo-text"><div class="t1">SIAP LATANJA</div><div class="t2">Dashboard</div></div>
+        <!-- Hamburger — di dalam sidebar, kanan teks -->
+        <button id="sb-toggle" onclick="toggleSidebar()" title="Buka/Tutup Sidebar" class="sb-hbg-btn">
+          <span class="sb-hbg-line"></span>
+          <span class="sb-hbg-line sb-hbg-mid"></span>
+          <span class="sb-hbg-line"></span>
+        </button>
+      </div>
+      <!-- Hamburger collapsed state: hanya icon, tanpa teks -->
+      <button id="sb-toggle-collapsed" onclick="toggleSidebar()" title="Buka Sidebar" class="sb-hbg-collapsed">
+        <span class="sb-hbg-line"></span>
+        <span class="sb-hbg-line sb-hbg-mid"></span>
+        <span class="sb-hbg-line"></span>
+      </button>
+      <div class="sidebar-clock">
+        <div class="clock-time" id="clock-time">00:00:00</div>
+        <div class="clock-day" id="clock-day">Senin</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section">
+        <div class="nav-section-label">Menu Utama</div>
+        <button class="nav-item active" data-label="Dashboard" onclick="goTab('overview',this)">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          Dashboard
+        </button>
+        <button class="nav-item" data-label="Daftar Laporan" onclick="goTab('reports',this)">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          Daftar Laporan
+          <span class="nav-badge" id="nb-reports">0</span>
+        </button>
+        <button class="nav-item" data-label="Arsip" onclick="goTab('archive',this)">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg>
+          Arsip
+          <span class="nav-badge gray" id="nb-archive">0</span>
+        </button>
+      </div>
+      <div class="nav-section">
+        <div class="nav-section-label">Aksi</div>
+        <button class="nav-item" data-label="Buat Laporan" onclick="goTab('create',this)">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+          Buat Laporan
+        </button>
+      </div>
+    </nav>
+    <div class="sidebar-user">
+      <div class="user-card">
+        <div class="user-avatar" id="sb-avatar">A</div>
+        <div><div class="u-name" id="sb-name">Admin</div><div class="u-role" id="sb-role">Administrator</div></div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main-content">
+    <div class="topbar">
+      <div class="topbar-left">
+        <div class="topbar-title" id="topbar-title">Dashboard</div>
+        <div class="topbar-sub" id="topbar-sub">Ringkasan data laporan atensi pimpinan</div>
+      </div>
+      <div class="topbar-right">
+        <div class="search-wrap">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input class="search-input" id="search-input" placeholder="Cari laporan..." oninput="doSearch()">
+        </div>
+        <button class="icon-btn" onclick="showNotif()">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        </button>
+        <div class="profile-wrap" id="profile-wrap">
+          <div class="topbar-avatar" id="topbar-avatar" onclick="toggleProfileDropdown()">A</div>
+          <div class="profile-dropdown" id="profile-dropdown">
+            <div class="pd-header">
+              <div class="pd-ava" id="pd-ava">A</div>
+              <div class="pd-info">
+                <div class="pd-name" id="pd-name">Admin User</div>
+                <div class="pd-role" id="pd-role">Administrator</div>
+              </div>
+            </div>
+            <div class="pd-body">
+              <button class="pd-item" onclick="goTab('overview',null);closeProfileDropdown()">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                Dashboard
+              </button>
+              <button class="pd-item" onclick="goTab('create',null);closeProfileDropdown()">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+                Buat Laporan
+              </button>
+              <div class="pd-sep"></div>
+              <button class="pd-logout-btn" onclick="handleLogout();closeProfileDropdown()">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                Keluar / Logout
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- OVERVIEW -->
+    <div class="page-body" id="tab-overview">
+      <div class="stats-grid">
+        <div class="stat-card blue"><div class="stat-label">Total Laporan</div><div class="stat-value" id="st-total">0</div><div class="stat-footer">Bulan ini: <strong id="st-monthly">0</strong></div><div class="stat-icon">📄</div></div>
+        <div class="stat-card gold"><div class="stat-label">Draft</div><div class="stat-value" id="st-draft">0</div><div class="stat-footer">Menunggu finalisasi</div><div class="stat-icon">✏️</div></div>
+        <div class="stat-card green"><div class="stat-label">Final</div><div class="stat-value" id="st-final">0</div><div class="stat-footer">Telah difinalisasi</div><div class="stat-icon">✅</div></div>
+        <div class="stat-card red"><div class="stat-label">Petugas Aktif</div><div class="stat-value" id="st-officers">0</div><div class="stat-footer">Membuat laporan</div><div class="stat-icon">👥</div></div>
+      </div>
+      <div class="charts-grid">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Aktivitas Laporan</div>
+            <select class="select-sm" onchange="renderCharts()"><option value="7">7 Hari</option><option value="30" selected>30 Hari</option><option value="90">90 Hari</option></select>
+          </div>
+          <div class="card-body"><div class="bar-chart" id="bar-chart"></div></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">Distribusi Status</div></div>
+          <div class="card-body">
+            <div class="dist-item"><div class="dist-left"><div class="dist-dot" style="background:#b7791f;"></div><div class="dist-label">Draft</div></div><div class="dist-val" id="d-draft">0</div></div>
+            <div class="dist-bar"><div class="dist-fill" id="d-draft-bar" style="background:#b7791f;width:0%;"></div></div>
+            <div style="height:16px;"></div>
+            <div class="dist-item"><div class="dist-left"><div class="dist-dot" style="background:#1a7a4a;"></div><div class="dist-label">Final</div></div><div class="dist-val" id="d-final">0</div></div>
+            <div class="dist-bar"><div class="dist-fill" id="d-final-bar" style="background:#1a7a4a;width:0%;"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- REPORTS -->
+    <div class="page-body" id="tab-reports" style="display:none;">
+      <div class="table-wrap">
+        <div class="table-header">
+          <div class="table-title">Daftar Laporan</div>
+          <div class="table-actions">
+            <button class="btn btn-green" onclick="downloadCSV()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Unduh CSV
+            </button>
+            <button class="btn btn-gold" onclick="goTab('create',null)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Buat Baru
+            </button>
+          </div>
+        </div>
+        <div style="overflow-x:auto;"><table><thead><tr><th>Tanggal</th><th>Petugas</th><th>Status</th><th>Peristiwa</th><th style="text-align:center;">Aksi</th></tr></thead><tbody id="reports-tbody"></tbody></table></div>
+      </div>
+    </div>
+
+    <!-- ARCHIVE -->
+    <div class="page-body" id="tab-archive" style="display:none;">
+      <div class="table-wrap">
+        <div class="table-header">
+          <div class="table-title">Laporan Terarsip <span id="arc-count" style="font-size:13px;color:var(--g400);font-family:'DM Sans',sans-serif;">(0)</span></div>
+        </div>
+        <div style="overflow-x:auto;"><table><thead><tr><th>Tanggal</th><th>Petugas</th><th>Status</th><th>Peristiwa</th><th style="text-align:center;">Aksi</th></tr></thead><tbody id="archive-tbody"></tbody></table></div>
+      </div>
+    </div>
+
+    <!-- CREATE -->
+    <div class="page-body" id="tab-create" style="display:none;">
+      <div class="form-card">
+        <div class="form-card-header">
+          <div class="form-card-title" id="form-title">📝 Buat Laporan Baru</div>
+          <div class="form-card-sub">Isi semua informasi laporan atensi pimpinan dengan lengkap dan akurat</div>
+        </div>
+        <div class="form-card-body">
+          <form id="report-form" onsubmit="saveReport(event)">
+
+            <div class="form-section">
+              <div class="form-section-title">📅 Tanggal &amp; Waktu</div>
+              <div class="form-grid form-grid-3">
+                <div class="field"><label class="field-label">Hari</label><input id="f-day" type="text" class="field-input" readonly></div>
+                <div class="field"><label class="field-label">Tanggal</label><input id="f-date" type="date" class="field-input" onchange="updateDay()"></div>
+                <div class="field"><label class="field-label">Waktu Mulai</label><input id="f-time" type="time" class="field-input"></div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <div class="form-section-title">👨‍💼 Data Petugas</div>
+              <div class="form-grid form-grid-2">
+                <div class="field"><label class="field-label">Nama Petugas <span style="color:red;">*</span></label><input id="f-officer" type="text" class="field-input" placeholder="Nama lengkap petugas"></div>
+                <div class="field"><label class="field-label">Jabatan / Pangkat</label><input id="f-rank" type="text" class="field-input" placeholder="Contoh: Karupam"></div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <div class="form-section-title">📝 Isi Laporan</div>
+
+              <!-- I. Peristiwa -->
+              <div class="field" style="margin-bottom:16px;">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+                  <label class="field-label">I. Peristiwa / Kejadian <span style="color:red;">*</span></label>
+                </div>
+                <div class="textarea-wrap">
+                  <div class="textarea-toolbar">
+                    <span class="toolbar-title">Ringkasan Peristiwa</span>
+                    <div class="toolbar-actions">
+                      <button type="button" class="autofill-btn" onclick="autoFill('peristiwa')">✨ Auto-fill</button>
+                      <button type="button" class="toolbar-btn" onclick="expandArea('f-peristiwa')">⛶ Perluas</button>
+                    </div>
+                  </div>
+                  <textarea id="f-peristiwa" class="field-textarea" rows="3" placeholder="Tuliskan ringkasan peristiwa / kejadian..." oninput="updateChar(this,'cc-peristiwa')"></textarea>
+                  <div class="textarea-footer">
+                    <span class="char-count"><span id="cc-peristiwa">0</span> karakter</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- II. Uraian — LARGE & EXPANDABLE -->
+              <div class="field" style="margin-bottom:16px;">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+                  <label class="field-label">II. Uraian Peristiwa / Kejadian</label>
+                </div>
+                <div class="textarea-wrap">
+                  <div class="textarea-toolbar">
+                    <span class="toolbar-title">Uraian Lengkap — Dapat menampung teks sangat panjang</span>
+                    <div class="toolbar-actions">
+                      <button type="button" class="toolbar-btn" onclick="expandArea('f-uraian')">⛶ +120px</button>
+                      <button type="button" class="toolbar-btn" onclick="resetArea('f-uraian')">⊡ Reset</button>
+                    </div>
+                  </div>
+                  <textarea id="f-uraian" class="field-textarea large-area" placeholder="Tuliskan uraian lengkap peristiwa / kegiatan secara detail dan rinci.&#10;&#10;Gunakan Enter untuk memisahkan paragraf atau poin-poin.&#10;&#10;Contoh format:&#10;1. Pada pukul 07.00 WIB dilaksanakan Apel serah terima regu pengamanan&#10;   - Anggota hadir: 24 orang&#10;   - Anggota izin: 2 orang&#10;&#10;2. Kegiatan penaikan Bendera Merah Putih berjalan dengan tertib&#10;&#10;3. Kegiatan selanjutnya..." oninput="updateUraian(this)"></textarea>
+                  <div class="textarea-footer">
+                    <span class="char-count"><span id="cc-uraian">0</span> karakter &bull; <span id="wc-uraian">0</span> kata &bull; <span id="lc-uraian">1</span> baris</span>
+                    <span class="char-hint">Seret sudut kanan bawah untuk memperluas manual</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Hasil -->
+              <div class="field" style="margin-bottom:16px;">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+                  <label class="field-label">Hasil Kegiatan</label>
+                </div>
+                <div class="textarea-wrap">
+                  <div class="textarea-toolbar">
+                    <span class="toolbar-title">Hasil</span>
+                    <div class="toolbar-actions">
+                      <button type="button" class="autofill-btn" onclick="autoFill('hasil')">✨ Auto-fill</button>
+                      <button type="button" class="toolbar-btn" onclick="expandArea('f-hasil')">⛶ Perluas</button>
+                    </div>
+                  </div>
+                  <textarea id="f-hasil" class="field-textarea" rows="3" placeholder="Tuliskan hasil kegiatan..." oninput="updateChar(this,'cc-hasil')"></textarea>
+                  <div class="textarea-footer"><span class="char-count"><span id="cc-hasil">0</span> karakter</span></div>
+                </div>
+              </div>
+
+              <!-- III. Tindak Lanjut -->
+              <div class="field">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+                  <label class="field-label">III. Tindak Lanjut</label>
+                </div>
+                <div class="textarea-wrap">
+                  <div class="textarea-toolbar">
+                    <span class="toolbar-title">Tindak Lanjut</span>
+                    <div class="toolbar-actions">
+                      <button type="button" class="autofill-btn" onclick="autoFill('tindak_lanjut')">✨ Auto-fill</button>
+                      <button type="button" class="toolbar-btn" onclick="expandArea('f-tindak')">⛶ Perluas</button>
+                    </div>
+                  </div>
+                  <textarea id="f-tindak" class="field-textarea" rows="3" placeholder="Tuliskan tindak lanjut yang diambil..." oninput="updateChar(this,'cc-tindak')"></textarea>
+                  <div class="textarea-footer"><span class="char-count"><span id="cc-tindak">0</span> karakter</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <div class="form-section-title">✍️ Tanda Tangan</div>
+              <div class="form-grid form-grid-2" style="margin-bottom:14px;">
+                <div class="field"><label class="field-label">Tempat</label><input id="f-sig-loc" type="text" class="field-input" value="Tanjung Raja"></div>
+                <div class="field"><label class="field-label">Tanggal Tanda Tangan</label><input id="f-sig-date" type="date" class="field-input"></div>
+              </div>
+              <div class="field">
+                <label class="field-label">Nama Kepala</label>
+                <div style="display:flex;gap:8px;">
+                  <input id="f-chief" type="text" class="field-input" style="flex:1;" placeholder="YHOGA ADITYA RUSWANTO, A.Md.IP., S.H., M.Hum">
+                  <button type="button" class="btn btn-primary" onclick="fillChief()">Isi Otomatis</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="submit-btn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                Simpan Laporan
+              </button>
+              <button type="button" class="btn btn-gold" onclick="previewReport()">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                Preview
+              </button>
+              <button type="button" class="btn btn-outline" onclick="resetForm()">Reset</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ══════════════════════════════════════════════════════════
+   KONFIGURASI GOOGLE SHEETS API
+══════════════════════════════════════════════════════════ */
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwMFWKQlhl6ZMp-DKwQLPlAy-P3uUeyUukQrTc7-JoU9NMAagg7KTn9Ype3r4ImqIHm9g/exec';
+
+/* ── STATE ── */
+let currentUser=null, allReports=[], regUsers=[], editingId=null, previewData=null;
+let isOnline=false;
+const DAYS=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+const MONTHS=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const TMPL={
+  peristiwa:'Pelaksanaan kegiatan kontrol keliling keamanan di lingkungan Lapas Kelas IIA Tanjung Raja.',
+  uraian:'1. Pada hari {HARI}, {TANGGAL} pukul 07.00 wib s/d selesai\n\n- Kegiatan Apel serah terima regu pengamanan\n- Kegiatan penaikan Bendera Merah Putih\n- Kegiatan Membuka Blok hunian wbp, pengawasan kegiatan wbp di blok hunian',
+  hasil:'- Lingkungan Blok hunian dalam keadaan aman dan bersih\n- Barang inventaris keamanan dalam keadaan lengkap dan aman.',
+  tindak_lanjut:'1. Kegiatan kontrol keliling keamanan berjalan dengan aman dan tidak ditemukan indikasi gangguan.\n2. Ka. Lapas melaporkan kegiatan kontrol keliling keamanan kepada Ka. Kanwil DitJen Pemasyarakatan.'
+};
+
+/* ── TOAST ── */
+function toast(msg,type='info'){
+  const c=document.getElementById('toast-container');
+  const t=document.createElement('div');
+  t.className=`toast toast-${type}`;
+  t.innerHTML=`<span>${msg}</span>`;
+  c.appendChild(t);
+  setTimeout(()=>{t.style.opacity='0';t.style.transition='opacity .4s';},3000);
+  setTimeout(()=>t.remove(),3500);
+}
+
+/* ══════════════════════════════════════════════════════════
+   GOOGLE SHEETS — API HELPERS
+══════════════════════════════════════════════════════════ */
+async function apiGet(action,params={}){
+  const url=new URL(APPS_SCRIPT_URL);
+  url.searchParams.set('action',action);
+  Object.entries(params).forEach(([k,v])=>url.searchParams.set(k,v));
+  const res=await fetch(url.toString());
+  const json=await res.json();
+  if(json.status==='error') throw new Error(json.message);
+  return json.data;
+}
+
+async function apiPost(action,payload={}){
+  const res=await fetch(APPS_SCRIPT_URL,{
+    method:'POST',
+    headers:{'Content-Type':'text/plain'},
+    body:JSON.stringify({action,...payload})
+  });
+  const json=await res.json();
+  if(json.status==='error') throw new Error(json.message);
+  return json.data;
+}
+
+/* ── KONEKSI BADGE ── */
+async function checkConnection(){
+  try{
+    await apiGet('ping');
+    isOnline=true;
+    updateConnBadge(true);
+    return true;
+  }catch(err){
+    isOnline=false;
+    updateConnBadge(false);
+    return false;
+  }
+}
+
+function updateConnBadge(online){
+  let b=document.getElementById('conn-badge');
+  if(!b){
+    b=document.createElement('div');
+    b.id='conn-badge';
+    b.style.cssText='position:fixed;bottom:20px;left:20px;z-index:9990;padding:7px 14px;border-radius:99px;font-size:12px;font-weight:600;display:flex;align-items:center;gap:7px;cursor:pointer;font-family:"DM Sans",sans-serif;box-shadow:0 2px 12px rgba(0,0,0,.2);transition:all .3s;';
+    b.onclick=()=>{ if(!isOnline) checkConnection().then(ok=>{ if(ok&&currentUser) loadFromSheets(); }); };
+    document.body.appendChild(b);
+  }
+  if(online){
+    b.style.background='#0f2e1a';b.style.color='#6ee7a2';b.style.border='1px solid #1a7a4a';
+    b.innerHTML='<span style="width:8px;height:8px;border-radius:50%;background:#6ee7a2;display:inline-block;animation:pulse 2s infinite;"></span> Terhubung ke Google Sheets';
+  }else{
+    b.style.background='#2e0f0f';b.style.color='#fca5a5';b.style.border='1px solid #c0392b';
+    b.innerHTML='<span style="width:8px;height:8px;border-radius:50%;background:#fca5a5;display:inline-block;"></span> Offline — Klik untuk coba lagi';
+  }
+}
+
+/* ── LOADING OVERLAY ── */
+function showLoader(msg){
+  let o=document.getElementById('gs-loader');
+  if(!o){
+    o=document.createElement('div');o.id='gs-loader';
+    o.style.cssText='position:fixed;inset:0;z-index:9995;background:rgba(10,22,40,.65);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;';
+    o.innerHTML=`<div style="background:#0f2040;border:1px solid rgba(201,168,76,.25);border-radius:16px;padding:28px 40px;text-align:center;box-shadow:0 8px 40px rgba(0,0,0,.4);">
+      <div style="width:36px;height:36px;border:3px solid rgba(201,168,76,.2);border-top-color:#c9a84c;border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 14px;"></div>
+      <div id="gs-loader-msg" style="color:#e8c86a;font-size:14px;font-family:'DM Sans',sans-serif;font-weight:600;">${msg}</div>
+    </div>`;
+    document.body.appendChild(o);
+  }else{
+    document.getElementById('gs-loader-msg').textContent=msg;
+    o.style.display='flex';
+  }
+}
+function hideLoader(){ const o=document.getElementById('gs-loader'); if(o) o.style.display='none'; }
+
+/* ── LOAD SEMUA DATA DARI SHEETS ── */
+async function loadFromSheets(){
+  try{
+    showLoader('Memuat data dari Google Sheets...');
+    const rows=await apiGet('getLaporan');
+    allReports=rows.map(r=>({
+      id:           r['ID'],
+      report_date:  r['Tanggal'],
+      report_day:   r['Hari'],
+      report_time:  r['Waktu'],
+      officer_name: r['Nama Petugas'],
+      officer_rank: r['Jabatan'],
+      peristiwa:    r['Peristiwa'],
+      uraian:       r['Uraian'],
+      hasil:        r['Hasil'],
+      tindak_lanjut:r['Tindak Lanjut'],
+      sig_loc:      r['Tempat TTD'],
+      sig_date:     r['Tanggal TTD'],
+      chief_name:   r['Nama Kepala'],
+      status:       r['Status'],
+      archived:     r['Diarsip']==='true'||r['Diarsip']===true,
+    }));
+    hideLoader();
+    renderCharts();
+    toast(`✅ ${allReports.length} laporan dimuat dari Google Sheets`,'success');
+  }catch(err){
+    hideLoader();
+    toast('⚠️ Gagal memuat data: '+err.message,'error');
+  }
+}
+
+/* ══════════════════════════════════════════════════════════
+   AUTH
+══════════════════════════════════════════════════════════ */
+async function handleLogin(e){
+  e.preventDefault();
+  const email=document.getElementById('login-email').value.trim();
+  const pass=document.getElementById('login-password').value.trim();
+  const role=document.querySelector('input[name="role"]:checked').value;
+  if(!email||!pass){toast('Isi email dan password','error');return;}
+
+  const btn=e.target.querySelector('button[type="submit"]');
+  const origHTML=btn.innerHTML;
+  btn.innerHTML='⏳ Memverifikasi...';btn.disabled=true;
+
+  try{
+    if(isOnline){
+      const user=await apiPost('loginUser',{email,password:pass,role});
+      currentUser={name:user.name,email:user.email,role:user.role};
+    }else{
+      // Fallback lokal
+      if(email==='admin@siap.com'&&pass==='admin123'&&role==='admin'){
+        currentUser={name:'Admin SIAP LATANJA',email,role:'admin'};
+      }else{
+        const u=regUsers.find(u=>u.email===email&&u.pass===pass&&u.role===role);
+        if(!u){toast('Email, password, atau role tidak sesuai','error');btn.innerHTML=origHTML;btn.disabled=false;return;}
+        currentUser={name:u.name,email,role:u.role};
+      }
+    }
+    doLogin();
+  }catch(err){
+    toast(err.message||'Login gagal','error');
+    btn.innerHTML=origHTML;btn.disabled=false;
+  }
+}
+
+function doLogin(){
+  document.getElementById('login-screen').style.display='none';
+  document.body.classList.add('logged-in');
+  const d=document.getElementById('main-dashboard');
+  d.style.display='flex';d.classList.add('active');
+  const initial = currentUser.name.charAt(0).toUpperCase();
+  ['sb-avatar','topbar-avatar','pd-ava'].forEach(id=>{
+    const el=document.getElementById(id);if(el)el.textContent=initial;
+  });
+  document.getElementById('sb-name').textContent=currentUser.name;
+  document.getElementById('sb-role').textContent=currentUser.role==='admin'?'Administrator':'Pengguna';
+  document.getElementById('pd-name').textContent=currentUser.name;
+  document.getElementById('pd-role').textContent=currentUser.role==='admin'?'Administrator':'Pengguna';
+  initForm();renderCharts();
+  setTimeout(showNotif,1200);
+  toast(`Selamat datang, ${currentUser.name}! 👋`,'success');
+  // Load data dari Google Sheets setelah login
+  if(isOnline) setTimeout(()=>loadFromSheets(),400);
+}
+
+/* ── PROFILE DROPDOWN ── */
+function toggleProfileDropdown(){
+  const dd=document.getElementById('profile-dropdown');
+  dd.classList.toggle('open');
+}
+function closeProfileDropdown(){
+  document.getElementById('profile-dropdown').classList.remove('open');
+}
+// Tutup dropdown jika klik di luar
+document.addEventListener('click',function(e){
+  const wrap=document.getElementById('profile-wrap');
+  if(wrap && !wrap.contains(e.target)){
+    closeProfileDropdown();
+  }
+});
+
+function handleLogout(){
+  currentUser=null;allReports=[];
+  document.getElementById('main-dashboard').classList.remove('active');
+  document.getElementById('main-dashboard').style.display='none';
+  document.getElementById('login-screen').style.display='flex';
+  document.body.classList.remove('logged-in');
+  toast('Anda telah logout');
+}
+
+function openRegister(){document.getElementById('register-modal').classList.add('open');}
+function closeRegister(){document.getElementById('register-modal').classList.remove('open');}
+
+async function handleRegister(e){
+  e.preventDefault();
+  const name=document.getElementById('reg-name').value;
+  const email=document.getElementById('reg-email').value;
+  const pass=document.getElementById('reg-pass').value;
+  const conf=document.getElementById('reg-confirm').value;
+  if(pass!==conf){toast('Password tidak sesuai','error');return;}
+  try{
+    if(isOnline){
+      await apiPost('registerUser',{data:{name,email,password:pass,role:'user'}});
+    }else{
+      if(regUsers.find(u=>u.email===email)){toast('Email sudah terdaftar','error');return;}
+      regUsers.push({name,email,pass,role:'user'});
+    }
+    toast('✅ Akun berhasil dibuat! Silakan login.','success');
+    document.getElementById('login-email').value=email;
+    closeRegister();e.target.reset();
+  }catch(err){toast(err.message||'Gagal mendaftar','error');}
+}
+
+/* ── PASSWORD VISIBILITY TOGGLE ── */
+function togglePwVisibility(inputId, btnId){
+  const inp = document.getElementById(inputId);
+  const showIcon = document.getElementById(btnId+'-show');
+  const hideIcon = document.getElementById(btnId+'-hide');
+  if(inp.type==='password'){
+    inp.type='text';
+    if(showIcon) showIcon.style.display='none';
+    if(hideIcon) hideIcon.style.display='block';
+  } else {
+    inp.type='password';
+    if(showIcon) showIcon.style.display='block';
+    if(hideIcon) hideIcon.style.display='none';
+  }
+}
+
+/* ── ROLE BUTTONS ── */
+document.querySelectorAll('.role-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.role-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');btn.querySelector('input').checked=true;
+  });
+});
+
+/* ── NAVIGATION ── */
+const tabMeta={
+  overview:['Dashboard','Ringkasan data laporan atensi pimpinan'],
+  reports:['Daftar Laporan','Kelola semua laporan aktif'],
+  archive:['Laporan Terarsip','Laporan yang telah diarsipkan'],
+  create:['Buat Laporan Baru','Isi formulir laporan atensi pimpinan'],
+};
+function goTab(tab,btn){
+  ['overview','reports','archive','create'].forEach(t=>{
+    const el=document.getElementById('tab-'+t);if(el)el.style.display='none';
+  });
+  const el=document.getElementById('tab-'+tab);
+  if(el){el.style.display='block';}
+  document.querySelectorAll('.nav-item').forEach(b=>b.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  else{
+    const m=[...document.querySelectorAll('.nav-item')].find(b=>{
+      if(tab==='overview')return b.textContent.trim().startsWith('Dashboard');
+      if(tab==='reports')return b.textContent.includes('Daftar');
+      if(tab==='archive')return b.textContent.includes('Arsip');
+      if(tab==='create')return b.textContent.includes('Buat');
+    });
+    if(m)m.classList.add('active');
+  }
+  const [t,s]=tabMeta[tab]||[tab,''];
+  document.getElementById('topbar-title').textContent=t;
+  document.getElementById('topbar-sub').textContent=s;
+  if(tab==='reports')renderReports();
+  if(tab==='archive')renderArchive();
+  if(tab==='overview')renderCharts();
+}
+
+/* ── SIDEBAR TOGGLE (collapse desktop / slide mobile) ── */
+function toggleSidebar(){
+  const sidebar=document.getElementById('sidebar');
+  const overlay=document.getElementById('sb-overlay');
+  if(window.innerWidth<=768){
+    sidebar.classList.toggle('open');
+    overlay.classList.toggle('open');
+  } else {
+    sidebar.classList.toggle('collapsed');
+  }
+}
+function closeSidebar(){
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sb-overlay').classList.remove('open');
+}
+
+/* ── CLOCK ── */
+function tick(){
+  const n=new Date(),pad=v=>String(v).padStart(2,'0');
+  document.getElementById('clock-time').textContent=`${pad(n.getHours())}:${pad(n.getMinutes())}:${pad(n.getSeconds())}`;
+  document.getElementById('clock-day').textContent=`${DAYS[n.getDay()]}, ${n.getDate()} ${MONTHS[n.getMonth()]} ${n.getFullYear()}`;
+}
+setInterval(tick,1000);tick();
+
+/* ── TEXTAREA HELPERS ── */
+function updateChar(el,ccId){
+  const cc=document.getElementById(ccId);
+  if(cc)cc.textContent=el.value.length;
+}
+function updateUraian(el){
+  document.getElementById('cc-uraian').textContent=el.value.length;
+  const words=el.value.trim()?el.value.trim().split(/\s+/).length:0;
+  const lines=el.value.split('\n').length;
+  document.getElementById('wc-uraian').textContent=words;
+  document.getElementById('lc-uraian').textContent=lines;
+}
+function expandArea(id){
+  const el=document.getElementById(id);
+  const cur=parseInt(el.style.minHeight)||parseInt(getComputedStyle(el).height)||90;
+  el.style.minHeight=(cur+120)+'px';
+}
+function resetArea(id){document.getElementById(id).style.minHeight='';}
+
+/* ── FORM INIT ── */
+function initForm(){
+  const now=new Date();
+  const d=document.getElementById('f-date');
+  if(!d.value)d.value=now.toISOString().split('T')[0];
+  updateDay();
+  const pad=v=>String(v).padStart(2,'0');
+  document.getElementById('f-time').value=`${pad(now.getHours())}:${pad(now.getMinutes())}`;
+  document.getElementById('f-sig-date').value=now.toISOString().split('T')[0];
+}
+function updateDay(){const v=document.getElementById('f-date').value;if(v)document.getElementById('f-day').value=DAYS[new Date(v).getDay()];}
+function fillChief(){document.getElementById('f-chief').value='YHOGA ADITYA RUSWANTO, A.Md.IP., S.H., M.Hum';toast('✓ Nama kepala berhasil diisi','success');}
+function autoFill(key){
+  const dv=document.getElementById('f-date').value;
+  if(!dv){toast('Pilih tanggal terlebih dahulu','error');return;}
+  const d=new Date(dv);
+  const hari=DAYS[d.getDay()];
+  const tgl=`${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+  let val=(TMPL[key]||'').replace(/{HARI}/g,hari).replace(/{TANGGAL}/g,tgl);
+  const map={peristiwa:'f-peristiwa',uraian:'f-uraian',hasil:'f-hasil',tindak_lanjut:'f-tindak'};
+  const el=document.getElementById(map[key]);
+  if(el){el.value=val;el.dispatchEvent(new Event('input'));}
+  toast('✨ Berhasil diisi!','success');
+}
+
+/* ══════════════════════════════════════════════════════════
+   CRUD — dengan Google Sheets + fallback lokal
+══════════════════════════════════════════════════════════ */
+async function saveReport(e){
+  e.preventDefault();
+  const data={
+    report_date:document.getElementById('f-date').value,
+    report_day:document.getElementById('f-day').value,
+    report_time:document.getElementById('f-time').value,
+    officer_name:document.getElementById('f-officer').value,
+    officer_rank:document.getElementById('f-rank').value,
+    peristiwa:document.getElementById('f-peristiwa').value,
+    uraian:document.getElementById('f-uraian').value,
+    hasil:document.getElementById('f-hasil').value,
+    tindak_lanjut:document.getElementById('f-tindak').value,
+    sig_loc:document.getElementById('f-sig-loc').value,
+    sig_date:document.getElementById('f-sig-date').value,
+    chief_name:document.getElementById('f-chief').value,
+    status:'draft',archived:false
+  };
+  if(!data.report_date||!data.officer_name||!data.peristiwa){toast('Isi field wajib: Tanggal, Nama Petugas, Peristiwa','error');return;}
+  if(isOnline){
+    try{
+      showLoader(editingId?'Memperbarui laporan ke Google Sheets...':'Menyimpan laporan ke Google Sheets...');
+      if(editingId){
+        await apiPost('updateLaporan',{data:{...data,id:editingId}});
+        const r=allReports.find(r=>r.id===editingId);
+        if(r)Object.assign(r,data);
+        toast('✅ Laporan berhasil diperbarui di Google Sheets!','success');
+      }else{
+        const result=await apiPost('saveLaporan',{data});
+        allReports.push({...data,id:result.id});
+        toast('✅ Laporan berhasil disimpan ke Google Sheets!','success');
+      }
+      hideLoader();
+    }catch(err){
+      hideLoader();toast('❌ Gagal menyimpan: '+err.message,'error');return;
+    }
+  }else{
+    if(editingId){
+      const r=allReports.find(r=>r.id===editingId);
+      if(r)Object.assign(r,data);
+      toast('✅ Laporan diperbarui (lokal)','info');
+    }else{
+      allReports.push({...data,id:'LOCAL-'+Date.now()});
+      toast('✅ Laporan disimpan lokal (tidak terhubung Sheets)','info');
+    }
+  }
+  editingId=null;resetForm();updateBadges();renderCharts();
+}
+
+function resetForm(){
+  editingId=null;document.getElementById('report-form').reset();
+  document.getElementById('form-title').textContent='📝 Buat Laporan Baru';
+  document.getElementById('submit-btn').innerHTML=`<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> Simpan Laporan`;
+  ['f-peristiwa','f-uraian','f-hasil','f-tindak'].forEach(id=>{
+    const el=document.getElementById(id);if(el){el.style.minHeight='';el.dispatchEvent(new Event('input'));}
+  });
+  initForm();
+}
+
+function editReport(id){
+  const r=allReports.find(r=>r.id===id);if(!r)return;
+  if(r.status!=='draft'){toast('Hanya laporan Draft yang bisa diubah','error');return;}
+  editingId=id;
+  document.getElementById('f-date').value=r.report_date||'';
+  document.getElementById('f-day').value=r.report_day||'';
+  document.getElementById('f-time').value=r.report_time||'';
+  document.getElementById('f-officer').value=r.officer_name||'';
+  document.getElementById('f-rank').value=r.officer_rank||'';
+  document.getElementById('f-peristiwa').value=r.peristiwa||'';
+  document.getElementById('f-uraian').value=r.uraian||'';
+  document.getElementById('f-hasil').value=r.hasil||'';
+  document.getElementById('f-tindak').value=r.tindak_lanjut||'';
+  document.getElementById('f-sig-loc').value=r.sig_loc||'';
+  document.getElementById('f-sig-date').value=r.sig_date||'';
+  document.getElementById('f-chief').value=r.chief_name||'';
+  ['f-peristiwa','f-uraian','f-hasil','f-tindak'].forEach(id=>document.getElementById(id).dispatchEvent(new Event('input')));
+  document.getElementById('form-title').textContent='✏️ Edit Laporan';
+  document.getElementById('submit-btn').innerHTML=`<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/></svg> Perbarui Laporan`;
+  goTab('create',null);toast('📝 Mode edit aktif','info');
+}
+
+async function deleteReport(id){
+  if(!confirm('Hapus laporan ini? Tindakan tidak dapat dibatalkan.'))return;
+  if(isOnline){
+    try{showLoader('Menghapus laporan...');await apiPost('deleteLaporan',{id});hideLoader();}
+    catch(err){hideLoader();toast('❌ Gagal menghapus: '+err.message,'error');return;}
+  }
+  allReports=allReports.filter(r=>r.id!==id);
+  toast('✓ Laporan dihapus','success');
+  renderReports();renderArchive();updateBadges();renderCharts();
+}
+
+async function finalizeReport(id){
+  const r=allReports.find(r=>r.id===id);if(!r||r.status!=='draft')return;
+  if(isOnline){
+    try{showLoader('Memfinalisasi laporan...');await apiPost('finalizeLaporan',{id});hideLoader();}
+    catch(err){hideLoader();toast('❌ Gagal finalisasi: '+err.message,'error');return;}
+  }
+  r.status='final';toast('✓ Laporan difinalisasi','success');renderReports();renderCharts();
+}
+
+async function archiveReport(id){
+  const r=allReports.find(r=>r.id===id);if(!r)return;
+  if(isOnline){
+    try{showLoader('Mengarsipkan laporan...');await apiPost('archiveLaporan',{id});hideLoader();}
+    catch(err){hideLoader();toast('❌ Gagal arsip: '+err.message,'error');return;}
+  }
+  r.archived=true;toast('✓ Laporan diarsipkan','success');renderReports();renderArchive();updateBadges();
+}
+
+async function restoreReport(id){
+  const r=allReports.find(r=>r.id===id);if(!r)return;
+  if(isOnline){
+    try{showLoader('Memulihkan laporan...');await apiPost('restoreLaporan',{id});hideLoader();}
+    catch(err){hideLoader();toast('❌ Gagal pulihkan: '+err.message,'error');return;}
+  }
+  r.archived=false;toast('✓ Laporan dipulihkan','success');renderArchive();renderReports();updateBadges();
+}
+
+/* ── TABLES ── */
+function renderReports(filter=''){
+  let list=allReports.filter(r=>!r.archived);
+  if(filter){const q=filter.toLowerCase();list=list.filter(r=>(r.officer_name||'').toLowerCase().includes(q)||(r.peristiwa||'').toLowerCase().includes(q)||(r.report_date||'').includes(q));}
+  const isAdmin=currentUser?.role==='admin';
+  const tbody=document.getElementById('reports-tbody');
+  if(!list.length){tbody.innerHTML=`<tr class="empty-row"><td colspan="5"><div class="empty-icon">📭</div><div>Belum ada laporan aktif</div></td></tr>`;return;}
+  tbody.innerHTML=list.map(r=>`
+    <tr>
+      <td><span style="font-family:'JetBrains Mono',monospace;font-size:12px;">${r.report_date||'-'}</span></td>
+      <td><strong>${r.officer_name||'-'}</strong>${r.officer_rank?`<br><span style="font-size:11px;color:var(--g400);">${r.officer_rank}</span>`:''}</td>
+      <td><span class="badge badge-${r.status}">${r.status==='final'?'✓ Final':'⏱ Draft'}</span></td>
+      <td style="max-width:240px;"><span style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${(r.peristiwa||'').substring(0,100)}${r.peristiwa&&r.peristiwa.length>100?'…':''}</span></td>
+      <td><div class="action-group">
+        <button class="act-btn act-view" onclick="openPreview('${r.id}')">👁 Lihat</button>
+        <button class="act-btn act-pdf" onclick="dlSinglePDF('${r.id}')">⬇ PDF</button>
+        ${isAdmin||r.status==='draft'?`<button class="act-btn act-edit" onclick="editReport('${r.id}')">✏ Edit</button>`:''}
+        ${r.status==='draft'?`<button class="act-btn act-final" onclick="finalizeReport('${r.id}')">✓ Final</button>`:''}
+        ${isAdmin?`<button class="act-btn act-archive" onclick="archiveReport('${r.id}')">📦 Arsip</button><button class="act-btn act-del" onclick="deleteReport('${r.id}')">✕ Hapus</button>`:''}
+      </div></td>
+    </tr>`).join('');
+}
+
+function renderArchive(){
+  const list=allReports.filter(r=>r.archived);
+  const isAdmin=currentUser?.role==='admin';
+  document.getElementById('arc-count').textContent=`(${list.length} laporan)`;
+  const tbody=document.getElementById('archive-tbody');
+  if(!list.length){tbody.innerHTML=`<tr class="empty-row"><td colspan="5"><div class="empty-icon">📦</div><div>Belum ada laporan terarsip</div></td></tr>`;return;}
+  tbody.innerHTML=list.map(r=>`
+    <tr>
+      <td><span style="font-family:'JetBrains Mono',monospace;font-size:12px;">${r.report_date||'-'}</span></td>
+      <td><strong>${r.officer_name||'-'}</strong></td>
+      <td><span class="badge badge-${r.status}">${r.status==='final'?'✓ Final':'⏱ Draft'}</span></td>
+      <td>${(r.peristiwa||'').substring(0,80)}…</td>
+      <td><div class="action-group">
+        <button class="act-btn act-view" onclick="openPreview('${r.id}')">👁 Lihat</button>
+        <button class="act-btn act-pdf" onclick="dlSinglePDF('${r.id}')">⬇ PDF</button>
+        ${isAdmin?`<button class="act-btn act-restore" onclick="restoreReport('${r.id}')">↩ Pulihkan</button><button class="act-btn act-del" onclick="deleteReport('${r.id}')">✕ Hapus</button>`:'<span style="font-size:11px;color:var(--g400);">🔒 Hanya Admin</span>'}
+      </div></td>
+    </tr>`).join('');
+}
+
+function updateBadges(){
+  document.getElementById('nb-reports').textContent=allReports.filter(r=>!r.archived).length;
+  document.getElementById('nb-archive').textContent=allReports.filter(r=>r.archived).length;
+}
+
+/* ── SEARCH ── */
+function doSearch(){
+  const q=document.getElementById('search-input').value;
+  if(document.getElementById('tab-reports').style.display!=='none')renderReports(q);
+}
+
+/* ── CHARTS ── */
+function renderCharts(){
+  const total=allReports.length;
+  const draft=allReports.filter(r=>r.status==='draft').length;
+  const final=allReports.filter(r=>r.status==='final').length;
+  const officers=new Set(allReports.map(r=>r.officer_name).filter(Boolean)).size;
+  const now=new Date();
+  const ms=new Date(now.getFullYear(),now.getMonth(),1);
+  const monthly=allReports.filter(r=>r.report_date&&new Date(r.report_date)>=ms).length;
+  document.getElementById('st-total').textContent=total;
+  document.getElementById('st-monthly').textContent=monthly;
+  document.getElementById('st-draft').textContent=draft;
+  document.getElementById('st-final').textContent=final;
+  document.getElementById('st-officers').textContent=officers;
+  document.getElementById('d-draft').textContent=draft;
+  document.getElementById('d-final').textContent=final;
+  document.getElementById('d-draft-bar').style.width=total?(draft/total*100)+'%':'0%';
+  document.getElementById('d-final-bar').style.width=total?(final/total*100)+'%':'0%';
+  const dc={};
+  allReports.forEach(r=>{if(r.report_date){dc[r.report_date]=(dc[r.report_date]||0)+1;}});
+  const max=Math.max(1,...Object.values(dc));
+  const bc=document.getElementById('bar-chart');
+  const entries=Object.entries(dc).sort(([a],[b])=>a>b?1:-1).slice(-30);
+  if(!entries.length){bc.innerHTML='<div style="color:var(--g400);font-size:13px;margin:auto;">Belum ada data</div>';updateBadges();return;}
+  bc.innerHTML=entries.map(([date,count])=>{
+    const h=Math.max(8,(count/max)*160);
+    const d=new Date(date);
+    return `<div class="bar-col"><div class="bar" style="height:${h}px;" title="${date}: ${count}"></div><div class="bar-label">${d.getDate()}</div></div>`;
+  }).join('');
+  updateBadges();
+}
+
+/* ── PREVIEW ── */
+function openPreview(id){const r=allReports.find(r=>r.id===id);if(!r)return;previewData={...r};renderPreviewContent();document.getElementById('preview-modal').classList.add('open');}
+function previewReport(){
+  if(!document.getElementById('f-peristiwa').value){toast('Isi minimal field Peristiwa','error');return;}
+  previewData={
+    report_date:document.getElementById('f-date').value,report_day:document.getElementById('f-day').value,report_time:document.getElementById('f-time').value,
+    officer_name:document.getElementById('f-officer').value,officer_rank:document.getElementById('f-rank').value,
+    peristiwa:document.getElementById('f-peristiwa').value,uraian:document.getElementById('f-uraian').value,
+    hasil:document.getElementById('f-hasil').value,tindak_lanjut:document.getElementById('f-tindak').value,
+    sig_loc:document.getElementById('f-sig-loc').value,sig_date:document.getElementById('f-sig-date').value,chief_name:document.getElementById('f-chief').value,
+  };
+  renderPreviewContent();document.getElementById('preview-modal').classList.add('open');
+}
+function closePreview(){document.getElementById('preview-modal').classList.remove('open');}
+
+function fmtDate(s){if(!s)return '';const d=new Date(s);return `${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`;}
+
+function renderPreviewContent(){
+  const nl=s=>(s||'').replace(/\n/g,'<br>');
+  document.getElementById('preview-body').innerHTML=`
+    <h1>LAPORAN ATENSI PIMPINAN</h1><div class="sub">LAPAS Kelas IIA Tanjung Raja</div>
+    <div class="header-meta">
+      <p><strong>Kepada Yth.</strong><br>Kepala Kantor Wilayah Direktorat Jenderal Pemasyarakatan Sumatera Selatan</p>
+      <p style="margin-top:10px;"><strong>Dari:</strong> Kepala Lapas Kelas IIA Tanjung Raja</p>
+      <p style="margin-top:6px;"><strong>Tembusan:</strong> Direktur Pengamanan dan Intelijen Direktorat Jenderal Pemasyarakatan</p>
+    </div>
+    <div class="section-h">I. Peristiwa / Kejadian</div><div class="section-body">${nl(previewData.peristiwa)}</div>
+    <div class="section-h">II. Uraian Peristiwa / Kejadian</div><div class="section-body">${nl(previewData.uraian)}</div>
+    <div class="section-h">Hasil Kegiatan</div><div class="section-body">${nl(previewData.hasil)}</div>
+    <div class="section-h">III. Tindak Lanjut</div><div class="section-body">${nl(previewData.tindak_lanjut)}</div>
+    <div class="sig-area">
+      <p>${previewData.sig_loc||'Tanjung Raja'}, ${fmtDate(previewData.sig_date)}</p>
+      <p style="margin-top:20px;font-weight:700;">Kepala,</p>
+      <div style="height:50px;"></div>
+      <p style="font-weight:700;text-decoration:underline;">${previewData.chief_name||''}</p>
+    </div>`;
+}
+
+/* ── PDF ── */
+function buildPDFHTML(data){
+  const nl=s=>(s||'').replace(/\n/g,'<br>');
+  return `<div style="font-family:Arial,sans-serif;font-size:12px;line-height:1.7;color:#111;padding:10px;">
+    <h2 style="text-align:center;font-size:15px;margin:0 0 4px;color:#0a1628;">LAPORAN ATENSI PIMPINAN</h2>
+    <p style="text-align:center;font-size:11px;color:#555;margin:0 0 18px;">LAPAS Kelas IIA Tanjung Raja</p>
+    <div style="border-bottom:2px solid #0a1628;padding-bottom:12px;margin-bottom:14px;">
+      <p><b>Kepada Yth.</b><br>Kepala Kantor Wilayah Direktorat Jenderal Pemasyarakatan Sumatera Selatan</p>
+      <p style="margin-top:8px;"><b>Dari:</b> Kepala Lapas Kelas IIA Tanjung Raja</p>
+      <p style="margin-top:5px;"><b>Tembusan:</b> Direktur Pengamanan dan Intelijen Direktorat Jenderal Pemasyarakatan</p>
+    </div>
+    <p style="margin-bottom:4px;"><b>I. PERISTIWA / KEJADIAN</b></p><p style="margin-left:14px;margin-bottom:12px;">${nl(data.peristiwa)}</p>
+    <p style="margin-bottom:4px;"><b>II. URAIAN PERISTIWA / KEJADIAN</b></p><p style="margin-left:14px;margin-bottom:12px;">${nl(data.uraian)}</p>
+    <p style="margin-bottom:4px;"><b>HASIL KEGIATAN</b></p><p style="margin-left:14px;margin-bottom:12px;">${nl(data.hasil)}</p>
+    <p style="margin-bottom:4px;"><b>III. TINDAK LANJUT</b></p><p style="margin-left:14px;margin-bottom:24px;">${nl(data.tindak_lanjut)}</p>
+    <div style="text-align:right;margin-top:20px;">
+      <p>${data.sig_loc||'Tanjung Raja'}, ${fmtDate(data.sig_date)}</p>
+      <p style="margin-top:18px;font-weight:700;">Kepala,</p>
+      <div style="height:45px;"></div>
+      <p style="font-weight:700;text-decoration:underline;">${data.chief_name||''}</p>
+    </div></div>`;
+}
+
+async function genPDF(data){
+  const area=document.getElementById('pdf-print-area');
+  // Render inside viewport so html2canvas captures everything
+  area.style.display='block';
+  area.style.position='absolute';
+  area.style.left='0';
+  area.style.top='0';
+  area.style.zIndex='-1';
+  area.style.width='794px';
+  area.style.background='white';
+  area.style.padding='40px';
+  area.innerHTML=buildPDFHTML(data);
+  // Small delay to ensure render is complete
+  await new Promise(r=>setTimeout(r,100));
+  try{
+    const canvas=await html2canvas(area,{scale:2,useCORS:true,backgroundColor:'#fff',scrollX:0,scrollY:0,windowWidth:794,logging:false});
+    const img=canvas.toDataURL('image/jpeg',.95);
+    const{jsPDF}=window.jspdf;
+    const pdf=new jsPDF({orientation:'portrait',unit:'mm',format:'a4'});
+    const pw=pdf.internal.pageSize.getWidth(),ph=pdf.internal.pageSize.getHeight(),m=15;
+    const iw=pw-m*2,ih=canvas.height*iw/canvas.width;
+    if(ih<=ph-m*2){pdf.addImage(img,'JPEG',m,m,iw,ih);}
+    else{
+      let rem=ih,sy=0;
+      while(rem>0){
+        const sh=Math.min(rem,ph-m*2);
+        const sc=document.createElement('canvas');
+        sc.width=canvas.width;sc.height=sh/ih*canvas.height;
+        sc.getContext('2d').drawImage(canvas,0,sy/ih*canvas.height,canvas.width,sc.height,0,0,canvas.width,sc.height);
+        if(sy>0)pdf.addPage();
+        pdf.addImage(sc.toDataURL('image/jpeg',.95),'JPEG',m,m,iw,sh);
+        sy+=sh;rem-=sh;
+      }
+    }
+    pdf.save(`Laporan-${data.report_date||'SIAP'}-${(data.officer_name||'Officer').replace(/\s+/g,'_')}.pdf`);
+    toast('✅ PDF berhasil diunduh!','success');
+  }catch(err){console.error(err);toast('❌ Gagal membuat PDF','error');}
+  finally{
+    area.style.display='none';
+    area.style.position='fixed';
+    area.style.left='-9999px';
+    area.style.top='-9999px';
+    area.style.zIndex='';
+    area.innerHTML='';
+  }
+}
+
+function downloadPDF(){if(!previewData){toast('Tidak ada data','error');return;}toast('⏳ Membuat PDF...');genPDF(previewData);}
+function dlSinglePDF(id){const r=allReports.find(r=>r.id===id);if(!r)return;toast('⏳ Membuat PDF...');genPDF(r);}
+
+/* ── TXT ── */
+function buildTXT(data){
+  return `LAPORAN ATENSI PIMPINAN\nLAPAS Kelas IIA Tanjung Raja\n${'='.repeat(54)}\n\nKepada Yth.\nKepala Kantor Wilayah Direktorat Jenderal Pemasyarakatan Sumatera Selatan\n\nDari: Kepala Lapas Kelas IIA Tanjung Raja\nTembusan: Direktur Pengamanan dan Intelijen Direktorat Jenderal Pemasyarakatan\n\n${'='.repeat(54)}\n\nHari / Tanggal : ${data.report_day||'-'}, ${fmtDate(data.report_date)}\nWaktu          : ${data.report_time||'-'}\nPetugas        : ${data.officer_name||'-'}\nJabatan        : ${data.officer_rank||'-'}\nStatus         : ${data.status==='final'?'FINAL':'DRAFT'}\n\n${'─'.repeat(54)}\n\nI. PERISTIWA / KEJADIAN\n${data.peristiwa||'-'}\n\nII. URAIAN PERISTIWA / KEJADIAN\n${data.uraian||'-'}\n\nHASIL KEGIATAN\n${data.hasil||'-'}\n\nIII. TINDAK LANJUT\n${data.tindak_lanjut||'-'}\n\n${'─'.repeat(54)}\n\n${data.sig_loc||'Tanjung Raja'}, ${fmtDate(data.sig_date)}\n\nKepala,\n\n\n\n${data.chief_name||''}`.trim();
+}
+function downloadTXT(){
+  if(!previewData){toast('Tidak ada data','error');return;}
+  const blob=new Blob([buildTXT(previewData)],{type:'text/plain;charset=utf-8'});
+  const url=URL.createObjectURL(blob);const a=document.createElement('a');
+  a.href=url;a.download=`Laporan-${previewData.report_date||'SIAP'}.txt`;
+  document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(url);
+  toast('✅ File TXT berhasil diunduh!','success');
+}
+
+/* ── CSV ── */
+function downloadCSV(){
+  const list=allReports.filter(r=>!r.archived);
+  if(!list.length){toast('Belum ada laporan','error');return;}
+  const hdr=['Tanggal','Hari','Waktu','Petugas','Jabatan','Peristiwa','Uraian','Hasil','Tindak Lanjut','Status'];
+  const rows=list.map(r=>[r.report_date,r.report_day,r.report_time,r.officer_name,r.officer_rank,r.peristiwa,r.uraian,r.hasil,r.tindak_lanjut,r.status].map(v=>`"${(v||'').replace(/"/g,'""')}"`));
+  const csv=[hdr.join(','),...rows.map(r=>r.join(','))].join('\n');
+  const blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'});
+  const url=URL.createObjectURL(blob);const a=document.createElement('a');
+  a.href=url;a.download=`SIAP_LATANJA_${new Date().toISOString().split('T')[0]}.csv`;
+  document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(url);
+  toast(`✅ CSV (${list.length} laporan) berhasil diunduh!`,'success');
+}
+
+/* ── COPY ── */
+function copyToClipboard(){
+  if(!previewData)return;
+  const txt=buildTXT(previewData);
+  if(navigator.clipboard)navigator.clipboard.writeText(txt).then(()=>toast('✅ Teks berhasil disalin!','success'));
+  else{const t=document.createElement('textarea');t.value=txt;t.style.position='fixed';t.style.left='-9999px';document.body.appendChild(t);t.select();document.execCommand('copy');document.body.removeChild(t);toast('✅ Teks berhasil disalin!','success');}
+}
+
+/* ── NOTIF ── */
+function showNotif(){
+  const msgs=['🎯 Laksanakan tugas sesuai prosedur dan SOP yang telah ditetapkan.','📋 Pastikan semua laporan diisi dengan lengkap dan akurat.','✍️ Tanda tangani laporan setelah memastikan data sudah benar.','🔒 Jaga kerahasiaan dan keamanan data laporan.','⏰ Serahkan laporan sebelum batas waktu yang ditentukan.','📞 Hubungi atasan jika ada hal yang tidak jelas.'];
+  const msg=msgs[Math.floor(Math.random()*msgs.length)];
+  const ex=document.querySelector('.notif-popup');if(ex)ex.remove();
+  const el=document.createElement('div');el.className='notif-popup';
+  el.innerHTML=`<div class="notif-card"><button class="notif-close" onclick="this.closest('.notif-popup').remove()">✕</button><div class="notif-title">🔔 Notifikasi Penting</div><div class="notif-msg">${msg}</div><div class="notif-author">— Dedek Aditia Ichsan Abadi</div></div>`;
+  document.body.appendChild(el);
+  setTimeout(()=>{if(el.parentNode)el.remove();},8000);
+}
+
+/* ── INIT ── */
+document.addEventListener('DOMContentLoaded',()=>{
+  // Tambah animasi spin & pulse untuk loader dan badge
+  const s=document.createElement('style');
+  s.textContent='@keyframes spin{to{transform:rotate(360deg)}}@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}';
+  document.head.appendChild(s);
+  // Cek koneksi Google Sheets saat halaman dibuka
+  checkConnection();
+});
+
+/* ── AUTO-RESIZE textarea tanpa scrollbar ── */
+function autoResizeTextarea(el){
+  el.style.height='auto';
+  el.style.height=el.scrollHeight+'px';
+}
+document.addEventListener('DOMContentLoaded',()=>{
+  document.querySelectorAll('.field-textarea').forEach(ta=>{
+    ta.addEventListener('input',()=>autoResizeTextarea(ta));
+    // inisialisasi tinggi awal
+    autoResizeTextarea(ta);
+  });
+});
+
+</script>
+</body>
+</html>
